@@ -1,0 +1,48 @@
+# Web Research Agent
+
+Ask a question. The agent plans, searches the web, reads pages, does the arithmetic and answers
+with its sources. The agent loop is written from scratch, with no agent framework, so every
+step is easy to see.
+
+```
+pip install -r requirements.txt      # Python 3.11+
+cp .env.example .env                 # then fill it in (Windows: copy)
+python main.py "Which is taller, K2 or Everest, and by what percentage?"
+```
+
+## How it works
+
+1. The question and a list of tools go to the model.
+2. The model either answers, or asks for a tool to be run.
+3. `agent.py` runs the tool and sends the result back.
+4. This repeats until there is an answer, or 10 steps have passed.
+
+| Tool | What it does |
+|---|---|
+| `web_search` | Searches the web with no API key needed |
+| `read_page` | Reads the text of a page |
+| `calculate` | Exact arithmetic |
+| `ask_documents` | Optional: asks your own files through `doc-chat-api` |
+
+## Safety
+
+Web pages can contain text written to trick an AI agent, so:
+
+- Every tool only reads. None can send, buy or delete.
+- `read_page` opens only URLs from search results or your question, so a page cannot steer the
+  agent to an address that leaks data.
+- Addresses on your own computer or network are refused, including after redirects.
+- The calculator parses arithmetic and never runs code.
+
+## Tests
+
+`pytest` uses a scripted model, so it needs no key and no internet.
+
+## Known limits
+
+- The free search can be rate limited. Swap `web_search` in `tools.py` for a paid search API if so.
+- Pages that need JavaScript or a login cannot be read.
+- If you connect private documents, words from them could end up in a web search. Leave
+  `DOC_CHAT_URL` empty when that matters.
+- The public-address check happens just before the connection, so it does not stop DNS
+  rebinding. Run the agent in an isolated network if you host it for others.
