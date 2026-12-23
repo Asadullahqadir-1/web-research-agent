@@ -12,7 +12,7 @@ import httpx
 from ddgs import DDGS
 
 MAX_PAGE_BYTES = 2_000_000
-MAX_RESULT_CHARS = 8_000
+MAX_RESULT_CHARS = 4_000  # ten results must fit in the local model's memory window
 
 
 # ---------- calculator ----------

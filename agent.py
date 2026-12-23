@@ -1,10 +1,8 @@
 """The agent loop: the model picks a tool, we run it, the model sees the result, repeat."""
 import json
-import os
 from datetime import date
 
-from openai import OpenAI
-
+from local_llm import chat
 from tools import Toolbox
 
 MAX_STEPS = 10
@@ -18,15 +16,7 @@ SYSTEM_PROMPT = """You are a careful research assistant. Today is {today}.
 
 
 def call_llm(messages: list[dict], tools: list[dict] | None):
-    client = OpenAI(
-        api_key=os.getenv("LLM_API_KEY") or "not-needed",
-        base_url=os.getenv("LLM_BASE_URL") or None,
-        timeout=90,
-    )
-    extra = {"tools": tools} if tools else {}
-    return client.chat.completions.create(
-        model=os.environ["LLM_MODEL"], messages=messages, **extra
-    ).choices[0].message
+    return chat(messages, **({"tools": tools} if tools else {}))
 
 
 def run_agent(question: str, toolbox: Toolbox | None = None, llm=call_llm,

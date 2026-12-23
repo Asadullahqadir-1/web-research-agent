@@ -4,9 +4,19 @@ Ask a question. The agent plans, searches the web, reads pages, does the arithme
 with its sources. The agent loop is written from scratch, with no agent framework, so every
 step is easy to see.
 
+Everything runs on your computer for free. There are no API keys and no paid services.
+
+1. Install [Ollama](https://ollama.com) and Python 3.11 or newer.
+2. Create the AI model. This is a one-time download of about 3.3 GB, shared by all four apps in this set:
+
 ```
-pip install -r requirements.txt      # Python 3.11+
-cp .env.example .env                 # then fill it in (Windows: copy)
+ollama create local-ai -f Modelfile
+```
+
+3. Run it:
+
+```
+pip install -r requirements.txt
 python main.py "Which is taller, K2 or Everest, and by what percentage?"
 ```
 
@@ -40,7 +50,8 @@ Web pages can contain text written to trick an AI agent, so:
 
 ## Known limits
 
-- The free search can be rate limited. Swap `web_search` in `tools.py` for a paid search API if so.
+- A small local model makes more mistakes than a large one. Check its sources.
+- The free search can be rate limited. Wait a little and try again if so.
 - Pages that need JavaScript or a login cannot be read.
 - If you connect private documents, words from them could end up in a web search. Leave
   `DOC_CHAT_URL` empty when that matters.
