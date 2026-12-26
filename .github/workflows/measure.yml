@@ -1,4 +1,4 @@
-# Runs the 12 questions with the real model on a GitHub computer, for people whose own computer is too slow.
+# Runs the questions with the real model on a GitHub computer, for people whose own computer is too slow.
 # Actions > measure > Run workflow. Add the repository secret SENTRY_DSN to record every step in Sentry.
 name: measure
 on:
@@ -16,9 +16,13 @@ jobs:
   measure:
     runs-on: ubuntu-latest
     timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        run: [1, 2, 3]  # a small model does not answer the same every time, so one run proves little
     env:
       SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
-      NAME: ${{ inputs.name }}
+      NAME: ${{ inputs.name }}_${{ matrix.run }}
       MODEL: ${{ inputs.model }}
       MODEL_TIMEOUT: 1800
     steps:
@@ -43,5 +47,5 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: results-${{ inputs.name }}
+          name: results-${{ inputs.name }}-${{ matrix.run }}
           path: results/

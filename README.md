@@ -51,7 +51,7 @@ each model call with its time and tokens, and each tool call with its result or 
 your computer, but **your questions, the pages read and the answers are sent to Sentry**. With `DOC_CHAT_KEY`
 set, only times, token counts and tool names are sent.
 
-`measure.py` asks the same 12 questions every time, so you can compare the agent before and after a change:
+`measure.py` asks the same 20 questions every time, so you can compare the agent before and after a change:
 
 ```
 python measure.py before

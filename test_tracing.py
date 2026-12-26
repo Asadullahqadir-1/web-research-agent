@@ -96,11 +96,21 @@ def test_nothing_is_sent_without_a_key(monkeypatch):
 
 
 def test_measuring_counts_tokens_and_failed_tools(ollama, monkeypatch, tmp_path):
-    result = measure.ask("What is 2+2?", r"\b4\b")
-    assert (result["right"], result["model_calls"], result["tokens_in"], len(result["errors"])) == (True, 3, 300, 1)
+    monkeypatch.setitem(measure.QUESTIONS, "What is 2+2?", [r"\b4\b"])
+    monkeypatch.setitem(measure.ALL, "What is 2+2?", [r"\b4\b"])
+    result = measure.ask("What is 2+2?")
+    assert (result["model_calls"], result["tokens_in"], len(result["errors"])) == (3, 300, 1)
     monkeypatch.setattr(measure, "RESULTS", tmp_path)
-    (tmp_path / "before.json").write_text(json.dumps({"q": result}), encoding="utf-8")
-    assert "| failed tool calls | 1 | 1 |" in measure.compare("before", "before")
+    for name, runs in {"before_1": result, "before_2": result | {"errors": []}, "after": result}.items():
+        (tmp_path / f"{name}.json").write_text(json.dumps({"q": runs}), encoding="utf-8")
+    table = measure.compare("before", "after")
+    assert "| failed tool calls | 0.5 | 1 |" in table and "| right answers | 1 | 1 |" in table
+
+
+def test_an_answer_that_only_mentions_the_right_word_is_not_right():
+    question = "Which river is longer, the Nile or the Indus?"
+    assert measure.is_right(question, "The Nile is longer than the Indus.")
+    assert not measure.is_right(question, "There is no comparison of the Nile and the Indus in these results.")
 
 
 def test_the_key_is_found_and_saved_without_losing_other_settings(tmp_path):

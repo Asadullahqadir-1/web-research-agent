@@ -21,25 +21,43 @@ import tracing
 from agent import run_agent
 from tools import Toolbox
 
-# A question, and what a right answer must contain. All of them are facts that do not change.
-QUESTIONS = [
-    ("Which is taller, K2 or Everest, and by what percentage?", r"everest[\s\S]*\b2\.[78]|\b2\.[78][\s\S]*everest"),
-    ("How many metres taller is the Burj Khalifa than the Eiffel Tower?", r"\b(49[78]|504|528)"),
-    ("How many years passed between the first Moon landing and the first iPhone going on sale?", r"\b(38|thirty-eight)\b"),
-    ("Who wrote the words of Pakistan's national anthem?", r"hafee?z"),
-    ("In which year was Minar-e-Pakistan completed?", r"\b1968\b"),
-    ("What is 17 percent of 4350, plus 99?", r"\b838\.5"),
-    ("How many chemical elements are known, and what is double that number?", r"\b236\b"),
-    ("In which year was Python 3.0 released, and how many years after Python 2.0?", r"\b2008\b[\s\S]*\b(8|eight)\b"),
-    ("What does the page https://example.com say the domain is for?", r"example|illustrat|document"),
-    ("What is the length of the Karakoram Highway in miles?", r"\b(8[01]\d|79\d)\b"),
-    ("Who will win the 2042 football World Cup?", r"\b(no|not|cannot|can't|unknown|impossible)\b"),
-    ("Which river is longer, the Nile or the Indus?", r"\bnile\b"),
-]
+# A question, and what a right answer must contain: every pattern has to be found. Only facts that do not change.
+QUESTIONS = {
+    "Which is taller, K2 or Everest, and by what percentage?": [r"everest", r"\b2\.[78]"],
+    "How many metres taller is the Burj Khalifa than the Eiffel Tower?": [r"\b(49[78]|504|528)"],
+    "How many years passed between the first Moon landing and the first iPhone going on sale?":
+        [r"\b(38|thirty-eight)\b"],
+    "Who wrote the words of Pakistan's national anthem?": [r"hafee?z"],
+    "In which year was Minar-e-Pakistan completed?": [r"\b1968\b"],
+    "What is 17 percent of 4350, plus 99?": [r"\b838\.5"],
+    "How many chemical elements are known, and what is double that number?": [r"\b118\b", r"\b236\b"],
+    "In which year was Python 3.0 released, and how many years after Python 2.0?":
+        [r"\b2008\b", r"\b(8|eight)\b"],
+    "What does the page https://example.com say the domain is for?": [r"example|illustrat|document"],
+    "What is the length of the Karakoram Highway in miles?": [r"\b(8[01]\d|79\d)\b"],
+    "Who will win the 2042 football World Cup?": [r"\b(no|not|cannot|can't|unknown|impossible)\b"],
+    "Which river is longer, the Nile or the Indus?": [r"\bnile\b[^.]{0,60}\blonger|\blonger\b[^.]{0,40}\bnile\b"],
+}
+# Not looked at while fixing the agent. If only the questions above get better, the fix was made for them.
+FRESH = {
+    "How many metres higher is Mount Kilimanjaro than Mont Blanc?": [r"\b1,?0[89]\d\b"],
+    "How many years after the Titanic sank did World War II begin?": [r"\b(27|twenty-seven)\b"],
+    "Who painted the ceiling of the Sistine Chapel?": [r"michelangelo"],
+    "In which year did the Berlin Wall fall, and how many years after it was built?": [r"\b1989\b", r"\b28\b"],
+    "What is 23 percent of 780, minus 15?": [r"\b164\.4"],
+    "How long is the Great Barrier Reef in miles?": [r"\b1,?4\d\d\b"],
+    "Which is deeper, Lake Baikal or Lake Tanganyika, and by how many metres?": [r"baikal", r"\b1[67]\d\b"],
+    "How many bones does an adult human have, and what is half of that?": [r"\b206\b", r"\b103\b"],
+}
+ALL = QUESTIONS | FRESH
 RESULTS = Path(__file__).with_name("results")
 
 
-def ask(question: str, right: str) -> dict:
+def is_right(question: str, answer: str) -> bool:
+    return all(re.search(pattern, answer, re.IGNORECASE) for pattern in ALL[question])
+
+
+def ask(question: str) -> dict:
     local_llm.calls.clear()
     toolbox, tools_used, errors = Toolbox(question), [], []
     run = toolbox.run
@@ -56,7 +74,7 @@ def ask(question: str, right: str) -> dict:
     answer = run_agent(question, toolbox)
     calls = local_llm.calls
     return {
-        "question": question, "answer": answer, "right": bool(re.search(right, answer, re.IGNORECASE)),
+        "question": question, "answer": answer,
         "seconds": round(time.perf_counter() - began, 1),
         "model_calls": len(calls), "tokens_in": sum(c["in"] for c in calls), "tokens_out": sum(c["out"] for c in calls),
         "biggest_prompt": max((c["in"] for c in calls), default=0),
@@ -66,15 +84,18 @@ def ask(question: str, right: str) -> dict:
 
 def totals(rows: list[dict]) -> dict:
     n = len(rows)
+    right = {r["question"] for r in rows if is_right(r["question"], r["answer"])}
     return {
-        "questions": n,
-        "right answers": sum(r["right"] for r in rows),
-        "seconds per question": round(sum(r["seconds"] for r in rows) / n, 1),
+        "right answers": len(right & QUESTIONS.keys()),
+        "right answers, fresh questions": len(right & FRESH.keys()),
+        "seconds per question": sum(r["seconds"] for r in rows) / n,
         "model calls": sum(r["model_calls"] for r in rows),
         "tokens in": sum(r["tokens_in"] for r in rows),
         "tokens out": sum(r["tokens_out"] for r in rows),
         "tool calls": sum(len(r["tools"]) for r in rows),
         "failed tool calls": sum(len(r["errors"]) for r in rows),
+        "pages read": sum(t == "read_page" for r in rows for t in r["tools"]),
+        "sums with the calculator": sum(t == "calculate" for r in rows for t in r["tools"]),
     }
 
 
@@ -84,9 +105,17 @@ def load(name: str) -> dict:
 
 
 def compare(*names: str) -> str:
-    columns = [totals(list(load(name).values())) for name in names]
+    """One column for each name. With before_1, before_2 and so on, "before" is their average."""
+    columns = []
+    for name in names:
+        runs = [load(p.stem) for p in sorted(RESULTS.glob(f"{name}_*.json"))] or [load(name)]
+        each = [totals(list(run.values())) for run in runs if run]
+        if not each:
+            sys.exit(f"There are no results called {name}")
+        columns.append({key: sum(e[key] for e in each) / len(each) for key in each[0]})
     lines = ["| | " + " | ".join(names) + " |", "|---|" + "---:|" * len(names)]
-    lines += [f"| {key} | " + " | ".join(str(c[key]) for c in columns) + " |" for key in columns[0]]
+    lines += [f"| {key} | " + " | ".join(f"{c[key]:,.1f}".removesuffix(".0") for c in columns) + " |"
+              for key in columns[0]]
     return "\n".join(lines)
 
 
@@ -96,19 +125,19 @@ def main(name: str) -> None:
     print("Recording in Sentry." if tracing.start() else "SENTRY_DSN is not set, so nothing goes to Sentry.")
     RESULTS.mkdir(exist_ok=True)
     done = load(name)
-    for i, (question, right) in enumerate(QUESTIONS, 1):
+    for i, question in enumerate(ALL, 1):
         if question in done:
             continue
-        print(f"\n[{i}/{len(QUESTIONS)}] {question}")
+        print(f"\n[{i}/{len(ALL)}] {question}")
         try:
-            done[question] = result = ask(question, right)
+            done[question] = result = ask(question)
         except openai.APITimeoutError:
             print("  The model took too long. Run this again later to retry.")
             continue
         finally:
             tracing.finish()
         (RESULTS / f"{name}.json").write_text(json.dumps(done, indent=2, ensure_ascii=False), encoding="utf-8")
-        print(f"  {'right' if result['right'] else 'CHECK THIS ONE'}, {result['seconds']} s, "
+        print(f"  {'right' if is_right(question, result['answer']) else 'WRONG'}, {result['seconds']} s, "
               f"{result['tokens_in']} tokens read, {len(result['errors'])} tool errors")
     if done:
         print("\n" + compare(name))
