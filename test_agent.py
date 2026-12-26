@@ -95,3 +95,71 @@ def test_calculator_is_exact_and_refuses_code():
     for bad in ["__import__('os')", "9**9**9", "'a'*9"]:
         with pytest.raises((ValueError, SyntaxError)):
             calculate(bad)
+
+
+def test_search_goes_on_to_the_next_engine(monkeypatch):
+    asked = []
+
+    def engine(name, query):
+        asked.append(name)
+        if name == tools.ENGINES[0]:
+            raise TimeoutError
+        return [] if name == tools.ENGINES[1] else [{"title": "t", "url": "https://a.example", "snippet": "s"}]
+    monkeypatch.setattr(tools, "one_engine", engine)
+    monkeypatch.setattr(tools, "wikipedia", lambda query: [{"title": "w", "url": "https://w.example", "snippet": ""}])
+    assert tools.web_search("q")[0]["title"] in ("t", "w")
+    assert asked == list(tools.ENGINES)[:3]
+
+
+def test_search_says_so_when_nothing_answers(monkeypatch):
+    def broken(*_):
+        raise TimeoutError
+    monkeypatch.setattr(tools, "one_engine", broken)
+    monkeypatch.setattr(tools, "wikipedia", broken)
+    assert Toolbox("q").run("web_search", {"query": "q"}).startswith("Error: no search engine answered")
+
+
+def test_a_search_looks_inside_the_first_readable_page():
+    def fetch(url):
+        if url.endswith("broken"):
+            raise ValueError
+        return "Menu\nLogin\nAbout\nHelp\nThe Karakoram Highway\nLength\n1,300 km\n(810 mi)\nBuy a hat"
+
+    def search(query):
+        return [{"title": "x", "url": f"https://example.com/{end}", "snippet": ""} for end in ("broken", "good")]
+    box = Toolbox("q", search, fetch)
+    found = box.run("web_search", {"query": "karakoram highway length"})
+    assert "810 mi" in found and "Login" not in found
+    assert box.opened == ["https://example.com/good"]
+
+
+def test_the_same_search_is_not_done_twice():
+    count = []
+    box = Toolbox("q", lambda query: count.append(1) or fake_search(query), lambda url: "")
+    box.run("web_search", {"query": "Lahore city"})
+    assert "already searched" in box.run("web_search", {"query": "city lahore"})
+    assert len(count) == 1
+
+
+def test_a_number_from_nowhere_is_sent_back():
+    llm, seen = script(calls(("web_search", {"query": "x"})), says("That is 18 years."),
+                       calls(("calculate", {"expression": "2007-1969"})), says("That is 38 years."))
+    box = Toolbox("q", lambda q: [{"title": "1969, 2007", "url": "https://a.example", "snippet": ""}], lambda url: "")
+    assert run_agent("How long?", box, llm) == "That is 38 years."
+    assert "18" in seen[2][0][-1]["content"]
+
+
+def test_an_answer_that_only_promises_is_sent_back():
+    llm, _ = script(says("Let's calculate it."), calls(("calculate", {"expression": "2*118"})), says("It is 236."))
+    assert run_agent("What is 2 times 118?", Toolbox("q"), llm) == "It is 236."
+
+
+def test_the_agent_gives_up_checking_after_two_tries():
+    llm, seen = script(*[says("It is 777.")] * 3)
+    assert run_agent("How many?", Toolbox("q"), llm) == "It is 777."
+    assert len(seen) == 3
+
+
+def test_the_same_number_can_be_written_in_two_ways():
+    from agent import numbers
+    assert numbers("8,849 m and 5.0") == numbers("8849 and 5")

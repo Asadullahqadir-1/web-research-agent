@@ -1,5 +1,6 @@
 """The agent loop: the model picks a tool, we run it, the model sees the result, repeat."""
 import json
+import re
 from datetime import date
 
 from local_llm import chat
@@ -7,6 +8,7 @@ from tools import Toolbox
 from tracing import AGENT, step
 
 MAX_STEPS = 10
+MAX_CHECKS = 2  # how often a draft answer is sent back
 
 SYSTEM_PROMPT = """You are a careful research assistant. Today is {today}.
 - Break the question into steps and use the tools to find the facts. Do not rely on memory for facts that change.
@@ -30,6 +32,28 @@ def run_agent(question: str, toolbox: Toolbox | None = None, llm=call_llm,
         return answer
 
 
+def numbers(text: str) -> set[str]:
+    """Every number, written the same way: 8,849 and 8849 are one, and so are 5 and 5.0."""
+    found = (n.replace(",", "") for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text))
+    return {(n.rstrip("0").rstrip(".") if "." in n else n) for n in found}
+
+
+def problem_with(answer: str, messages: list[dict]) -> str | None:
+    """What is wrong with a draft answer, in words that the model can act on. None if nothing is."""
+    if re.search(r"\b(let's|let us|I will|I'll|I need to|I would need to)\b", answer, re.IGNORECASE):
+        return "You wrote what you would do next, but you did not do it. Do it now with the tools, then answer."
+    # The question and the tool results, but not the earlier drafts: repeating a number does not make it true
+    sources = messages[:2] + [m for m in messages if m["role"] == "tool"]
+    known = numbers(" ".join(str(m["content"]) for m in sources))
+    rounded = {str(round(float(n))) for n in known}
+    # Single digits are mostly list numbers and dates, not facts
+    invented = sorted(n for n in numbers(answer) - known - rounded if len(n.replace(".", "")) > 1)
+    if invented:
+        return (f"These numbers are in no tool result: {', '.join(invented[:5])}. "
+                "Work them out with calculate, or look them up. Then answer the question again.")
+    return None
+
+
 def _use_tool(toolbox: Toolbox, name: str, arguments) -> str:
     with step("execute_tool", name) as use:
         use.note(tool__name=name)
@@ -46,10 +70,17 @@ def _work(question: str, toolbox: Toolbox, llm, max_steps: int, on_step) -> str:
         {"role": "system", "content": SYSTEM_PROMPT.format(today=date.today().isoformat())},
         {"role": "user", "content": question},
     ]
+    checks = MAX_CHECKS
     for _ in range(max_steps):
         reply = llm(messages, toolbox.schemas)
         if not reply.tool_calls:
-            return reply.content or ""
+            answer = reply.content or ""
+            problem = problem_with(answer, messages) if checks else None
+            if not problem:
+                return answer
+            checks -= 1
+            messages += [{"role": "assistant", "content": answer}, {"role": "user", "content": problem}]
+            continue
         messages.append(reply.model_dump(exclude_none=True))
         for call in reply.tool_calls:
             try:

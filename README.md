@@ -24,8 +24,10 @@ python main.py "Which is taller, K2 or Everest, and by what percentage?"
 
 1. The question and a list of tools go to the model.
 2. The model either answers, or asks for a tool to be run.
-3. `agent.py` runs the tool and sends the result back.
+3. `agent.py` runs the tool and sends the result back. A search also looks inside the first page it finds.
 4. This repeats until there is an answer, or 10 steps have passed.
+5. The answer is checked. If it has a number that is in no tool result, or only promises to do something, it
+   goes back to the model, at most twice.
 
 | Tool | What it does |
 |---|---|

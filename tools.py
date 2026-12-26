@@ -5,6 +5,8 @@ import operator
 import os
 import re
 import socket
+from functools import partial
+from html import unescape
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 
@@ -99,11 +101,54 @@ def fetch_page(url: str, client: httpx.Client | None = None) -> str:
     raise ValueError("too many redirects")
 
 
+# One at a time, in this order. Asking for "any engine" also asks Mojeek, which made us wait 10 seconds for nothing.
+ENGINES = ("yahoo", "brave", "duckduckgo", "startpage")
+
+
+def wikipedia(query: str) -> list[dict]:
+    """The last resort: Wikipedia's own search, which is made for programs and needs no key."""
+    r = httpx.get("https://en.wikipedia.org/w/api.php", timeout=10, headers={"User-Agent": "web-research-agent/1.0"},
+                  params={"action": "query", "list": "search", "srsearch": query, "srlimit": 4, "format": "json"})
+    r.raise_for_status()
+    return [{"title": hit["title"], "url": "https://en.wikipedia.org/wiki/" + hit["title"].replace(" ", "_"),
+             "snippet": unescape(re.sub("<[^>]+>", "", hit["snippet"]))} for hit in r.json()["query"]["search"]]
+
+
+def one_engine(engine: str, query: str) -> list[dict]:
+    return [{"title": r["title"], "url": r["href"], "snippet": r["body"]}
+            for r in DDGS(timeout=5).text(query, max_results=5, backend=engine)
+            if r["href"].startswith("http")]  # some engines return links that only work on their own site
+
+
 def web_search(query: str) -> list[dict]:
-    return [
-        {"title": r["title"], "url": r["href"], "snippet": r["body"]}
-        for r in DDGS().text(query, max_results=6)
-    ]
+    searches = [partial(one_engine, engine) for engine in ENGINES] + [wikipedia]
+    for search in searches:
+        try:
+            if results := search(query):
+                return results
+        except Exception:  # each engine fails in its own way, and the next one may work
+            continue
+    raise RuntimeError("no search engine answered. Try other words, or answer from what you have")
+
+
+def passages(text: str, query: str, most: int = 700) -> str:
+    """The parts of a page that are about the query, in their order. A whole page costs a slow model minutes."""
+    words = {w for w in re.findall(r"\w+", query.lower()) if len(w) > 3}
+    # A line on its own is often only half a fact, such as "Height" above "8,849 m"
+    lines = [line for line in text.splitlines() if line.strip()]
+    parts = [" ".join(lines[i:i + 4]) for i in range(0, len(lines), 4)]
+
+    def score(part: str) -> int:
+        found = sum(word in part.lower() for word in words)
+        return found * 2 + bool(re.search(r"\d", part)) if found else 0
+
+    best, size = set(), 0
+    for i in sorted(range(len(parts)), key=lambda i: -score(parts[i])):
+        if not score(parts[i]) or size >= most:
+            break
+        best.add(i)
+        size += len(parts[i][:350])
+    return "\n".join(parts[i][:350] for i in sorted(best))
 
 
 # ---------- the toolbox ----------
@@ -122,6 +167,7 @@ class Toolbox:
         self.search, self.fetch = search, fetch
         self.allowed = {u.rstrip(".,;)") for u in re.findall(r"https?://\S+", question)}
         self.opened: list[str] = []
+        self.searched: dict[str, str] = {}
         self.docs_url, self.docs_key = os.getenv("DOC_CHAT_URL"), os.getenv("DOC_CHAT_KEY")
         self.tools = {
             "web_search": (self._search, _schema(
@@ -154,9 +200,26 @@ class Toolbox:
             return f"Error: {e}"
 
     def _search(self, query: str) -> str:
+        key = " ".join(sorted(re.findall(r"\w+", query.lower())))
+        if key in self.searched:
+            return "You already searched for this. The result was:\n" + self.searched[key][:600]
         results = self.search(query)
         self.allowed.update(r["url"] for r in results)
-        return "\n\n".join(f"{r['title']}\n{r['url']}\n{r['snippet']}" for r in results) or "No results."
+        found = "\n\n".join(f"{r['title']}\n{r['url']}\n{r['snippet'][:300]}" for r in results) or "No results."
+        found += self._look_inside(results, query)
+        self.searched[key] = found
+        return found
+
+    def _look_inside(self, results: list[dict], query: str) -> str:
+        """Opens the first page that can be read. The model was told to do this itself, and did not."""
+        for result in results[:3]:
+            try:
+                if text := passages(self.fetch(result["url"]), query):
+                    self.opened.append(result["url"])
+                    return f"\n\nFrom the page {result['url']}:\n{text}"
+            except Exception:
+                continue
+        return ""
 
     def _read(self, url: str) -> str:
         # Without this, text hidden in a web page could tell the agent to open
