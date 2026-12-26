@@ -1,0 +1,44 @@
+# Runs the 12 questions with the real model on a GitHub computer, for people whose own computer is too slow.
+# Actions > measure > Run workflow. Add the repository secret SENTRY_DSN to record every step in Sentry.
+name: measure
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: Name of this run, for example before or after
+        default: before
+      model:
+        description: Model from ollama.com that can use tools
+        default: qwen3-vl:4b
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+      NAME: ${{ inputs.name }}
+      MODEL: ${{ inputs.model }}
+      MODEL_TIMEOUT: 1800
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - run: curl -fsSL https://ollama.com/install.sh | sh
+      - name: Get the model
+        run: |
+          sed "s|^FROM .*|FROM $MODEL|" Modelfile > /tmp/Modelfile
+          ollama create local-ai -f /tmp/Modelfile
+          nproc && free -g
+      - run: python -u measure.py "$NAME"
+      - if: always()
+        run: cat "results/$NAME.json"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ inputs.name }}
+          path: results/

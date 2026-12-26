@@ -22,7 +22,8 @@ def settings() -> tuple[str, str]:
     return url, model
 
 
-def chat(messages: list[dict], timeout: float = 300, **options):
+def chat(messages: list[dict], timeout: float | None = None, **options):
+    timeout = timeout or float(os.getenv("MODEL_TIMEOUT") or 300)
     url, model = settings()
     client = OpenAI(api_key="ollama", base_url=url, timeout=timeout, max_retries=1)
     with step("chat", model) as call:
