@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 
 from agent import run_agent
 from tools import Toolbox
+import tracing
 
 load_dotenv()
 
@@ -14,6 +15,7 @@ if __name__ == "__main__":
     if not question:
         sys.exit(__doc__)
     toolbox = Toolbox(question)
+    tracing.start()
 
     def show(name, arguments):
         detail = next(iter(arguments.values()), "") if isinstance(arguments, dict) else "(unreadable arguments)"
@@ -27,5 +29,7 @@ if __name__ == "__main__":
         sys.exit("Ollama is not running. Start it and try again.")
     except openai.NotFoundError:
         sys.exit("The AI model is missing. Run: ollama create local-ai -f Modelfile")
+    finally:
+        tracing.finish()
     if toolbox.opened:
         print("\nPages read:\n" + "\n".join(f"- {u}" for u in dict.fromkeys(toolbox.opened)))

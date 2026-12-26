@@ -4,6 +4,7 @@ from datetime import date
 
 from local_llm import chat
 from tools import Toolbox
+from tracing import AGENT, step
 
 MAX_STEPS = 10
 
@@ -22,6 +23,25 @@ def call_llm(messages: list[dict], tools: list[dict] | None):
 def run_agent(question: str, toolbox: Toolbox | None = None, llm=call_llm,
               max_steps: int = MAX_STEPS, on_step=lambda name, arguments: None) -> str:
     toolbox = toolbox or Toolbox(question)
+    with step("invoke_agent", AGENT) as run:
+        run.text(input__messages=[{"role": "user", "content": question}])
+        answer = _work(question, toolbox, llm, max_steps, on_step)
+        run.text(output__messages=[{"role": "assistant", "content": answer}])
+        return answer
+
+
+def _use_tool(toolbox: Toolbox, name: str, arguments) -> str:
+    with step("execute_tool", name) as use:
+        use.note(tool__name=name)
+        use.text(tool__call__arguments=arguments)
+        result = toolbox.run(name, arguments)
+        use.text(tool__call__result=result)
+        if result.startswith("Error:"):  # the model may recover from it, but it still went wrong
+            use.failed("ToolError", result)
+        return result
+
+
+def _work(question: str, toolbox: Toolbox, llm, max_steps: int, on_step) -> str:
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT.format(today=date.today().isoformat())},
         {"role": "user", "content": question},
@@ -39,7 +59,7 @@ def run_agent(question: str, toolbox: Toolbox | None = None, llm=call_llm,
             on_step(call.function.name, arguments)
             messages.append({
                 "role": "tool", "tool_call_id": call.id,
-                "content": toolbox.run(call.function.name, arguments),
+                "content": _use_tool(toolbox, call.function.name, arguments),
             })
     # Out of steps: ask for the best answer so far, with no tools on offer.
     messages.append({"role": "user", "content":

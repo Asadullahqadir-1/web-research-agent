@@ -4,7 +4,7 @@ Ask a question. The agent plans, searches the web, reads pages, does the arithme
 with its sources. The agent loop is written from scratch, with no agent framework, so every
 step is easy to see.
 
-Everything runs on your computer for free. There are no API keys and no paid services.
+The AI runs on your computer for free. It needs no API key and no paid service.
 
 1. Install [Ollama](https://ollama.com) and Python 3.11 or newer.
 2. Create the AI model. This is a one-time download of about 3.3 GB, shared by all four apps in this set:
@@ -43,6 +43,23 @@ Web pages can contain text written to trick an AI agent, so:
   agent to an address that leaks data.
 - Addresses on your own computer or network are refused, including after redirects.
 - The calculator parses arithmetic and never runs code.
+
+## See what the agent does
+
+Set `SENTRY_DSN` in `.env` to record every run in [Sentry](https://sentry.io), which has a free plan. You see
+each model call with its time and tokens, and each tool call with its result or error. The model still runs on
+your computer, but **your questions, the pages read and the answers are sent to Sentry**. With `DOC_CHAT_KEY`
+set, only times, token counts and tool names are sent.
+
+`measure.py` asks the same 12 questions every time, so you can compare the agent before and after a change:
+
+```
+python measure.py before
+python measure.py after
+python measure.py --compare before after
+```
+
+On Windows, `START-HERE.bat` installs what is needed, asks for the key and starts the first test.
 
 ## Tests
 

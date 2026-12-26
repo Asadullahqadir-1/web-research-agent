@@ -1,10 +1,14 @@
 """The only place this project talks to an AI model. It can reach Ollama on this computer and
 nothing else: no API key is read, and any other address is refused, so it can never cost money."""
 import os
+import time
 from urllib.parse import urlsplit
 
 from openai import OpenAI  # only the client library; Ollama speaks the same format
 
+from tracing import step
+
+calls: list[dict] = []  # time and tokens of every model call, for measure.py
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "host.docker.internal"}
 
 
@@ -21,4 +25,16 @@ def settings() -> tuple[str, str]:
 def chat(messages: list[dict], timeout: float = 300, **options):
     url, model = settings()
     client = OpenAI(api_key="ollama", base_url=url, timeout=timeout, max_retries=1)
-    return client.chat.completions.create(model=model, messages=messages, **options).choices[0].message
+    with step("chat", model) as call:
+        call.note(provider__name="ollama", request__model=model)
+        call.text(input__messages=messages)
+        began = time.perf_counter()
+        response = client.chat.completions.create(model=model, messages=messages, **options)
+        reply, usage = response.choices[0].message, response.usage
+        tokens_in = usage.prompt_tokens if usage else None
+        tokens_out = usage.completion_tokens if usage else None
+        call.note(response__model=response.model, usage__input_tokens=tokens_in, usage__output_tokens=tokens_out,
+                  response__finish_reasons=response.choices[0].finish_reason)
+        call.text(output__messages=[reply.model_dump(exclude_none=True)])
+        calls.append({"seconds": time.perf_counter() - began, "in": tokens_in or 0, "out": tokens_out or 0})
+    return reply
