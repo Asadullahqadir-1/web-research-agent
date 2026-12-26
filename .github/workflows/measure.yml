@@ -9,7 +9,7 @@ on:
         default: before
       model:
         description: Model from ollama.com that can use tools
-        default: qwen3-vl:4b
+        default: qwen2.5:3b
 permissions:
   contents: read
 jobs:
@@ -31,6 +31,7 @@ jobs:
       - run: curl -fsSL https://ollama.com/install.sh | sh
       - name: Get the model
         run: |
+          for i in $(seq 30); do ollama list > /dev/null 2>&1 && break; sleep 1; done  # it needs a moment to start
           sed "s|^FROM .*|FROM $MODEL|" Modelfile > /tmp/Modelfile
           ollama create local-ai -f /tmp/Modelfile
           nproc && free -g
