@@ -1,5 +1,7 @@
 # Web Research Agent
 
+[Watch the demo video (1:49)](docs/demo.mp4)
+
 Ask a question. The agent plans, searches the web, reads pages, does the arithmetic and answers
 with its sources. The agent loop is written from scratch, with no agent framework, so every
 step is easy to see.
