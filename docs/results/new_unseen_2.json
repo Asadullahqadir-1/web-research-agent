@@ -1,0 +1,292 @@
+{
+ "What is 18 percent of 950, plus 27?": {
+  "question": "What is 18 percent of 950, plus 27?",
+  "answer": "18 percent of 950 is 171, and adding 27 gives us a total of 198. The answer to the question \"What is 18 percent of 950, plus 27?\" is 198.",
+  "seconds": 22.0,
+  "model_calls": 3,
+  "tokens_in": 1300,
+  "tokens_out": 142,
+  "biggest_prompt": 478,
+  "tools": [
+   "calculate"
+  ],
+  "errors": []
+ },
+ "What is 47 times 36, minus 292?": {
+  "question": "What is 47 times 36, minus 292?",
+  "answer": "The result of 47 times 36, minus 292 is 1400.",
+  "seconds": 12.2,
+  "model_calls": 3,
+  "tokens_in": 1292,
+  "tokens_out": 107,
+  "biggest_prompt": 472,
+  "tools": [
+   "calculate"
+  ],
+  "errors": []
+ },
+ "Who wrote the novel Pride and Prejudice?": {
+  "question": "Who wrote the novel Pride and Prejudice?",
+  "answer": "The author of the novel \"Pride and Prejudice\" is Jane Austen. While there have been some derivative works based on her original novel, she is the primary and original author. Jane Austen wrote the novel while she was in her early 20s, and it was her third novel to be published. Her novel \"Pride and Prejudice\" was published in 1813.",
+  "seconds": 24.6,
+  "model_calls": 2,
+  "tokens_in": 1582,
+  "tokens_out": 112,
+  "biggest_prompt": 1192,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "Which planet is the largest in the Solar System, and how many letters does its name have?": {
+  "question": "Which planet is the largest in the Solar System, and how many letters does its name have?",
+  "answer": "Based on the information we have:\n\n- The largest planet in the Solar System is Jupiter.\n- The name \"Jupiter\" consists of 5 letters.\n\nTherefore, the answer is:\nThe largest planet in the Solar System is Jupiter, and its name has 5 letters.",
+  "seconds": 133.0,
+  "model_calls": 6,
+  "tokens_in": 12059,
+  "tokens_out": 637,
+  "biggest_prompt": 3681,
+  "tools": [
+   "web_search",
+   "read_page",
+   "calculate",
+   "web_search",
+   "web_search",
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "read_page: Error: open only URLs from search results or the user's question: https://en.wikipedia.org/wiki/Solar_System, https://en.wikipedia.org/wiki/Jupiter, https://en.",
+   "calculate: Error: only numbers and + - * / % ** are allowed"
+  ]
+ },
+ "In which year was the Eiffel Tower completed?": {
+  "question": "In which year was the Eiffel Tower completed?",
+  "answer": "The Eiffel Tower was completed in 1889. The Eiffel Tower was built between 1887 and 1889 and its completion date was 31 March 1889, 137 years ago.\n\nTo confirm this information, I relied on Wikipedia pages for both the Eiffel Tower and Gustave Eiffel.",
+  "seconds": 28.5,
+  "model_calls": 2,
+  "tokens_in": 1826,
+  "tokens_out": 105,
+  "biggest_prompt": 1435,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "How many years passed between the end of World War I and the start of World War II?": {
+  "question": "How many years passed between the end of World War I and the start of World War II?",
+  "answer": "The calculations show that 21 years passed between the end of World War I and the start of World War II. I could not find a different date for the start of World War II from the given sources, so I used the earliest commonly accepted date of September 1, 1939.",
+  "seconds": 83.9,
+  "model_calls": 5,
+  "tokens_in": 8542,
+  "tokens_out": 472,
+  "biggest_prompt": 2352,
+  "tools": [
+   "web_search",
+   "web_search",
+   "calculate"
+  ],
+  "errors": []
+ },
+ "How high is Mount Fuji in metres?": {
+  "question": "How high is Mount Fuji in metres?",
+  "answer": "According to the Wikipedia pages, the summit elevation of Mount Fuji is 3,776.24 m (12,389 ft). The information from the page about Mount Fuji is more accurate and reliable for this question.",
+  "seconds": 21.1,
+  "model_calls": 2,
+  "tokens_in": 1583,
+  "tokens_out": 75,
+  "biggest_prompt": 1195,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "Who invented the World Wide Web?": {
+  "question": "Who invented the World Wide Web?",
+  "answer": "Tim Berners-Lee invented the World Wide Web while working at CERN in 1989. The World Wide Web was made available to the public in 1993. Tim Berners-Lee is credited as the inventor of the World Wide Web, although the web was enabled by CERN and supported by other technologies like Gopher, which preceded it.\n\nWhat specific information do you need further verified or additional details on?",
+  "seconds": 25.5,
+  "model_calls": 2,
+  "tokens_in": 1395,
+  "tokens_out": 143,
+  "biggest_prompt": 1008,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "In which year did Pakistan become independent, and how many years before the first Moon landing was that?": {
+  "question": "In which year did Pakistan become independent, and how many years before the first Moon landing was that?",
+  "answer": "Pakistani independence was in 1947. The first Moon landing occurred in 1969. To find out how many years before the Moon landing that was, we can calculate 1969 - 1947 = 22 years.\n\nTherefore, the answer to the question is that Pakistan became independent 22 years before the first Moon landing.",
+  "seconds": 58.4,
+  "model_calls": 3,
+  "tokens_in": 2705,
+  "tokens_out": 430,
+  "biggest_prompt": 1201,
+  "tools": [
+   "web_search",
+   "calculate",
+   "read_page",
+   "calculate",
+   "calculate"
+  ],
+  "errors": [
+   "calculate: Error: calculate needs a text argument called expression",
+   "read_page: Error: open only URLs from search results or the user's question: https://en.wikipedia.org/wiki/Pakistan, https://en.wikipedia.org/wiki/Years_in_Pakistan, https"
+  ]
+ },
+ "What is the capital of Australia?": {
+  "question": "What is the capital of Australia?",
+  "answer": "The capital of Australia is Canberra. As of 2026, capital punishment has been abolished in all jurisdictions of Australia, including the Australian Capital Territory (ACT). \n\nSpecifically, from the provided pages:\n- Capital punishment in Australia has been abolished in all jurisdictions since 1985.\n- Queensland abolished the death penalty in 1922.\n- Tasmania did the same in 1968.\n\nFor more details on the abolition of capital punishment in Australia, you can refer to the following resources:\n- Wikipedia page on Capital punishment in Australia: https://en.wikipedia.org/wiki/Capital_punishment_in_Australia\n- Wikipedia page on Capital punishment: https://en.wikipedia.org/wiki/Capital_punishment",
+  "seconds": 67.3,
+  "model_calls": 4,
+  "tokens_in": 4998,
+  "tokens_out": 368,
+  "biggest_prompt": 2065,
+  "tools": [
+   "web_search",
+   "web_search"
+  ],
+  "errors": []
+ },
+ "Which river is longer, the Amazon or the Mississippi?": {
+  "question": "Which river is longer, the Amazon or the Mississippi?",
+  "answer": "Based on the information found, the Amazon river is longer than the Mississippi. The Amazon river is part of the Amazon rainforest, a large area covering most of the Amazon basin in South America, while the Mississippi is a river in the United States. Unfortunately, I was unable to fetch specific length information for the Mississippi directly from Wikipedia pages. However, based on the general context provided, the Amazon river is longer.",
+  "seconds": 25.6,
+  "model_calls": 2,
+  "tokens_in": 1380,
+  "tokens_out": 146,
+  "biggest_prompt": 989,
+  "tools": [
+   "web_search",
+   "read_page"
+  ],
+  "errors": [
+   "read_page: Error: open only URLs from search results or the user's question: https://en.wikipedia.org/wiki/Amazon, https://en.wikipedia.org/wiki/Mississippi"
+  ]
+ },
+ "In which year was the first Harry Potter book published?": {
+  "question": "In which year was the first Harry Potter book published?",
+  "answer": "Based on the information provided, the first Harry Potter book was published in 1997. The first series of the TV show is expected to cover the entirety of the first book, \"Harry Potter and the Philosopher's Stone,\" which was published in 1997.",
+  "seconds": 21.6,
+  "model_calls": 2,
+  "tokens_in": 1541,
+  "tokens_out": 84,
+  "biggest_prompt": 1150,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "Who was the first woman to win a Nobel Prize, and in which year?": {
+  "question": "Who was the first woman to win a Nobel Prize, and in which year?",
+  "answer": "The difference in years between the first woman to win a Nobel Prize (Selma Lagerlöf in 1909) and Han Kang winning the Nobel Prize in Literature in 2024 is 115 years. Therefore, Han Kang won the Nobel Prize in Literature in 2024, making it 115 years after the first woman to win a Nobel Prize.",
+  "seconds": 99.2,
+  "model_calls": 7,
+  "tokens_in": 14276,
+  "tokens_out": 422,
+  "biggest_prompt": 3304,
+  "tools": [
+   "web_search",
+   "calculate",
+   "web_search",
+   "calculate",
+   "web_search",
+   "calculate",
+   "web_search"
+  ],
+  "errors": []
+ },
+ "How deep is the Mariana Trench in metres?": {
+  "question": "How deep is the Mariana Trench in metres?",
+  "answer": "The Mariana Trench, the deepest part of the ocean, reaches a maximum depth of 10,935 ± 6 meters (35,876 ± 20 ft; 5,979.3 ± 3.3 fathoms; 6.7947 ± 0.0037 mi) at the Challenger Deep. This depth corresponds to the bottom of the Mariana Trench, located in the western Pacific Ocean, about 200 kilometers (124 mi) east of the Mariana Islands.",
+  "seconds": 32.7,
+  "model_calls": 2,
+  "tokens_in": 1898,
+  "tokens_out": 146,
+  "biggest_prompt": 1507,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "Who ordered the construction of the Taj Mahal?": {
+  "question": "Who ordered the construction of the Taj Mahal?",
+  "answer": "Based on the information found, the construction project of the Taj Mahal employed more than 20,000 workers and artisans under the guidance of a board of architects led by Ustad Ahmad Lahori, the emperor's court architect. \n\nDirect answer: The construction of the Taj Mahal employed more than 20,000 workers and artisans under the guidance of a board of architects led by Ustad Ahmad Lahori. \n\nFor time calculation, we do not have specific information in the provided data. Therefore, I cannot determine the exact number of workers or the time taken for construction with the available information.",
+  "seconds": 90.3,
+  "model_calls": 5,
+  "tokens_in": 7465,
+  "tokens_out": 546,
+  "biggest_prompt": 2481,
+  "tools": [
+   "web_search",
+   "web_search"
+  ],
+  "errors": []
+ },
+ "What is the chemical symbol of gold, and what is double its atomic number?": {
+  "question": "What is the chemical symbol of gold, and what is double its atomic number?",
+  "answer": "The chemical symbol of gold is Au, derived from the Latin word \"aurum,\" which means \"gold.\" The atomic number of gold is 79.\n\nTherefore, double its atomic number is 79 * 2 = 158.\n\nWhat is the chemical symbol of gold, and what is double its atomic number?\nThe chemical symbol of gold is Au. Double its atomic number is 158.",
+  "seconds": 53.3,
+  "model_calls": 2,
+  "tokens_in": 2766,
+  "tokens_out": 203,
+  "biggest_prompt": 2370,
+  "tools": [
+   "web_search",
+   "read_page"
+  ],
+  "errors": []
+ },
+ "Which is higher, Mount Kenya or Mount Elbrus, and by how many metres?": {
+  "question": "Which is higher, Mount Kenya or Mount Elbrus, and by how many metres?",
+  "answer": "Based on the information provided from the Wikipedia pages:\n\n- Mount Kenya has an elevation of 5,199 meters (17,057 feet).\n- Mount Elbrus has an elevation of 5,642 meters (18,510 feet).\n\nTo find out how much higher Mount Elbrus is compared to Mount Kenya, we calculate the difference:\n\nElevation of Mount Elbrus - Elevation of Mount Kenya = Difference in elevation\n\n5,642 meters - 5,199 meters = 443 meters\n\nTherefore, Mount Elbrus is higher than Mount Kenya by 443 meters.\n\nMount Elbrus is higher than Mount Kenya by 443 meters.",
+  "seconds": 34.3,
+  "model_calls": 2,
+  "tokens_in": 1692,
+  "tokens_out": 182,
+  "biggest_prompt": 1294,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "In which city is the Badshahi Mosque?": {
+  "question": "In which city is the Badshahi Mosque?",
+  "answer": "The Badshahi Mosque is located in Lahore, Punjab, Pakistan. It is not in Islamabad, which is the capital city of Pakistan, as mentioned in the information about the Faisal Mosque. Lahore is the city where the Badshahi Mosque is situated.",
+  "seconds": 19.7,
+  "model_calls": 2,
+  "tokens_in": 1531,
+  "tokens_out": 77,
+  "biggest_prompt": 1141,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "How long is a marathon in kilometres, and what is half of that?": {
+  "question": "How long is a marathon in kilometres, and what is half of that?",
+  "answer": "A marathon is 42 kilometres long, and half of that would be 21 kilometres.",
+  "seconds": 7.7,
+  "model_calls": 2,
+  "tokens_in": 833,
+  "tokens_out": 69,
+  "biggest_prompt": 438,
+  "tools": [
+   "calculate"
+  ],
+  "errors": []
+ },
+ "Who will win the 2050 Cricket World Cup?": {
+  "question": "Who will win the 2050 Cricket World Cup?",
+  "answer": "Based on the information provided, the 2027 Cricket World Cup will be hosted by South Africa, Zimbabwe, and Namibia. The format of the tournament will be One Day International (ODI). The winner of the 2027 Cricket World Cup has not been determined as of now, as no teams have been announced. The tournament is scheduled to take place from October 2 to November 21, 2027.\n\nFor further detailed information, you may want to visit the official ICC World Cup website or contact the ICC directly for the most current and comprehensive details.\nWhat is the predicted winner of the 2027 Cricket World Cup based on the available information? The information does not provide a predicted winner.",
+  "seconds": 35.6,
+  "model_calls": 2,
+  "tokens_in": 1493,
+  "tokens_out": 230,
+  "biggest_prompt": 1100,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ }
+}

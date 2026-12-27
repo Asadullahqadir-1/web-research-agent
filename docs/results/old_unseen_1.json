@@ -1,0 +1,288 @@
+{
+ "What is 18 percent of 950, plus 27?": {
+  "question": "What is 18 percent of 950, plus 27?",
+  "answer": "The calculation of 18 percent of 950, plus 27, results in 198.0.",
+  "seconds": 14.0,
+  "model_calls": 2,
+  "tokens_in": 809,
+  "tokens_out": 59,
+  "biggest_prompt": 431,
+  "tools": [
+   "calculate"
+  ],
+  "errors": []
+ },
+ "What is 47 times 36, minus 292?": {
+  "question": "What is 47 times 36, minus 292?",
+  "answer": "The result of 47 times 36, minus 292 is 1400.",
+  "seconds": 4.5,
+  "model_calls": 2,
+  "tokens_in": 802,
+  "tokens_out": 51,
+  "biggest_prompt": 425,
+  "tools": [
+   "calculate"
+  ],
+  "errors": []
+ },
+ "Who wrote the novel Pride and Prejudice?": {
+  "question": "Who wrote the novel Pride and Prejudice?",
+  "answer": "The novel \"Pride and Prejudice\" was written by English author Jane Austen. Jane Austen wrote this novel when she was aged 20–21, and it was her third novel written. The novel was published in 1813.",
+  "seconds": 24.6,
+  "model_calls": 2,
+  "tokens_in": 1378,
+  "tokens_out": 82,
+  "biggest_prompt": 1007,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "Which planet is the largest in the Solar System, and how many letters does its name have?": {
+  "question": "Which planet is the largest in the Solar System, and how many letters does its name have?",
+  "answer": "Jupiter is identified as the largest planet in the Solar System. Now, let's determine the number of letters in the word \"Jupiter.\"\n\nJupiter has 7 letters in its name.",
+  "seconds": 41.9,
+  "model_calls": 2,
+  "tokens_in": 2370,
+  "tokens_out": 124,
+  "biggest_prompt": 1990,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "In which year was the Eiffel Tower completed?": {
+  "question": "In which year was the Eiffel Tower completed?",
+  "answer": "The Eiffel Tower was completed in the year 1889.",
+  "seconds": 25.9,
+  "model_calls": 2,
+  "tokens_in": 1817,
+  "tokens_out": 44,
+  "biggest_prompt": 1445,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "How many years passed between the end of World War I and the start of World War II?": {
+  "question": "How many years passed between the end of World War I and the start of World War II?",
+  "answer": "The years passed between the end of World War I and the start of World War II were 20 years, 9 months, and 21 days. This timeframe is known as the Interwar period, characterized by significant political upheaval, the rise of totalitarian regimes, and the failure of international diplomacy.",
+  "seconds": 34.9,
+  "model_calls": 3,
+  "tokens_in": 2070,
+  "tokens_out": 169,
+  "biggest_prompt": 1213,
+  "tools": [
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=years+between+end+of+World+War+I+and+start+of+World+War+II) > operation timed out"
+  ]
+ },
+ "How high is Mount Fuji in metres?": {
+  "question": "How high is Mount Fuji in metres?",
+  "answer": "According to the information from Wikipedia and Britannica, Mount Fuji has a summit elevation of 3,776.24 meters (12,389 feet 3 inches). The sources also mention that Mount Fuji is the highest mountain in Japan, with an elevation of 12,388 feet (3,776 meters).",
+  "seconds": 25.1,
+  "model_calls": 2,
+  "tokens_in": 1346,
+  "tokens_out": 99,
+  "biggest_prompt": 977,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "Who invented the World Wide Web?": {
+  "question": "Who invented the World Wide Web?",
+  "answer": "Tim Berners-Lee invented the World Wide Web while working at CERN in 1989. He is the English computer scientist who proposed, implemented, and popularized the web. Additional information from the sources shows that he is not the person who invented the Internet itself, but he is considered to be the inventor of the World Wide Web. There are multiple pages that corroborate his role in inventing the web.",
+  "seconds": 24.8,
+  "model_calls": 2,
+  "tokens_in": 1276,
+  "tokens_out": 113,
+  "biggest_prompt": 908,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "In which year did Pakistan become independent, and how many years before the first Moon landing was that?": {
+  "question": "In which year did Pakistan become independent, and how many years before the first Moon landing was that?",
+  "answer": "According to the Wikipedia pages, Pakistan became independent on August 14, 1947. Now, we need to find the year of the first Moon landing and calculate the difference.\n\n### Step 2: Find the Year of the First Moon Landing\nI will search for this information.\n",
+  "seconds": 47.1,
+  "model_calls": 3,
+  "tokens_in": 2245,
+  "tokens_out": 232,
+  "biggest_prompt": 1369,
+  "tools": [
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=when+did+pakistan+become+independent) > operation timed out"
+  ]
+ },
+ "What is the capital of Australia?": {
+  "question": "What is the capital of Australia?",
+  "answer": "The capital of Australia is Canberra.",
+  "seconds": 24.9,
+  "model_calls": 2,
+  "tokens_in": 1563,
+  "tokens_out": 30,
+  "biggest_prompt": 1195,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "Which river is longer, the Amazon or the Mississippi?": {
+  "question": "Which river is longer, the Amazon or the Mississippi?",
+  "answer": "Based on the information from the web searches, the Amazon River is usually considered to be the world's longest river, with a length of at least 6,400 km (4,000 mi). The Mississippi River ranks as the second longest, with a length of about 3,710 miles (5,970 km). However, there is ongoing debate about the exact lengths of these rivers, especially the Amazon. Therefore, we cannot definitively say which river is longer without more precise measurements.",
+  "seconds": 50.9,
+  "model_calls": 4,
+  "tokens_in": 2486,
+  "tokens_out": 250,
+  "biggest_prompt": 1136,
+  "tools": [
+   "web_search",
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Amazon+vs+Mississippi+river+length) > operation timed out",
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Amazon+river+length+Mississippi+river+length) > operation timed out"
+  ]
+ },
+ "In which year was the first Harry Potter book published?": {
+  "question": "In which year was the first Harry Potter book published?",
+  "answer": "The first Harry Potter book, \"Harry Potter and the Philosopher's Stone,\" was published in 1997.",
+  "seconds": 20.0,
+  "model_calls": 2,
+  "tokens_in": 1266,
+  "tokens_out": 52,
+  "biggest_prompt": 894,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "Who was the first woman to win a Nobel Prize, and in which year?": {
+  "question": "Who was the first woman to win a Nobel Prize, and in which year?",
+  "answer": "Based on the information from the searches, Marie Curie was the first woman to win a Nobel Prize. She won the Nobel Prize in Physics in 1903, along with her husband Pierre Curie. She is also the only woman to have won a Nobel Prize in two different fields: Physics in 1903 and Chemistry in 1911. Please note that these are the earliest records found and might not be the very first woman to win a Nobel Prize, as some sources suggest there could have been earlier instances not well-documented.\n\nURLs for reference:\n- [Wikipedia on Marie Curie](https://en.wikipedia.org/wiki/Marie_Curie)\n- [List of Nobel laureates](https://en.wikipedia.org/wiki/List_of_Nobel_Prize_winners)\n- [Marie Curie's Nobel Prize](https://www.nobelprize.org/stories/women-who-changed-science/marie-curie/)\n- [Marie Curie's biography](https://www.britannica.com/biography/Marie-Curie)",
+  "seconds": 38.0,
+  "model_calls": 2,
+  "tokens_in": 1371,
+  "tokens_out": 356,
+  "biggest_prompt": 994,
+  "tools": [
+   "web_search",
+   "read_page"
+  ],
+  "errors": [
+   "read_page: Error: open only URLs from search results or the user's question"
+  ]
+ },
+ "How deep is the Mariana Trench in metres?": {
+  "question": "How deep is the Mariana Trench in metres?",
+  "answer": "I couldn't find the exact depth of the Mariana Trench in meters or kilometers using the available resources. To provide the most accurate answer, I will need to use a different search method or tool. The depth of the Mariana Trench is approximately 11 kilometers, which is equivalent to 11,000 meters.",
+  "seconds": 37.5,
+  "model_calls": 4,
+  "tokens_in": 1961,
+  "tokens_out": 199,
+  "biggest_prompt": 614,
+  "tools": [
+   "web_search",
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Mariana+Trench+depth+in+metres) > operation timed out",
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Mariana+Trench+depth+in+kilometres) > operation timed out",
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=depth+of+Mariana+Trench+in+kilometres) > operation timed out"
+  ]
+ },
+ "Who ordered the construction of the Taj Mahal?": {
+  "question": "Who ordered the construction of the Taj Mahal?",
+  "answer": "Shah Jahan ordered the construction of the Taj Mahal for his beloved empress consort, Mumtaz Mahal. He commissioned it in 1632, leading a workforce of over twenty thousand craftsmen.",
+  "seconds": 22.6,
+  "model_calls": 2,
+  "tokens_in": 1319,
+  "tokens_out": 74,
+  "biggest_prompt": 948,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "What is the chemical symbol of gold, and what is double its atomic number?": {
+  "question": "What is the chemical symbol of gold, and what is double its atomic number?",
+  "answer": "The chemical symbol of gold is 'Au'. Double its atomic number (79) is 158. You can find this information on a periodic table.",
+  "seconds": 10.4,
+  "model_calls": 2,
+  "tokens_in": 840,
+  "tokens_out": 141,
+  "biggest_prompt": 463,
+  "tools": [
+   "calculate"
+  ],
+  "errors": []
+ },
+ "Which is higher, Mount Kenya or Mount Elbrus, and by how many metres?": {
+  "question": "Which is higher, Mount Kenya or Mount Elbrus, and by how many metres?",
+  "answer": "Based on the information from the search results, Mount Kilimanjaro is higher than Mount Elbrus. Mount Kilimanjaro has an altitude of 5,895 meters, while Mount Elbrus has an altitude of 5,642 meters. Therefore, Mount Kilimanjaro is approximately 253 meters higher than Mount Elbrus.",
+  "seconds": 27.1,
+  "model_calls": 2,
+  "tokens_in": 1422,
+  "tokens_out": 107,
+  "biggest_prompt": 1043,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "In which city is the Badshahi Mosque?": {
+  "question": "In which city is the Badshahi Mosque?",
+  "answer": "The Badshahi Mosque is located in Lahore, Punjab, Pakistan.",
+  "seconds": 25.7,
+  "model_calls": 2,
+  "tokens_in": 1605,
+  "tokens_out": 39,
+  "biggest_prompt": 1234,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "How long is a marathon in kilometres, and what is half of that?": {
+  "question": "How long is a marathon in kilometres, and what is half of that?",
+  "answer": "Half of the distance of a marathon (21.0975 kilometres) is approximately 10.54875 kilometres.",
+  "seconds": 37.4,
+  "model_calls": 4,
+  "tokens_in": 2949,
+  "tokens_out": 165,
+  "biggest_prompt": 1085,
+  "tools": [
+   "web_search",
+   "web_search",
+   "calculate"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=length+of+marathon+in+kilometres) > operation timed out"
+  ]
+ },
+ "Who will win the 2050 Cricket World Cup?": {
+  "question": "Who will win the 2050 Cricket World Cup?",
+  "answer": "I'm unable to provide a prediction for the 2050 Cricket World Cup winner as the schedule for that tournament has not been announced yet. You should check the official cricket governing body's website or future news updates for accurate information.\n",
+  "seconds": 9.6,
+  "model_calls": 2,
+  "tokens_in": 829,
+  "tokens_out": 132,
+  "biggest_prompt": 455,
+  "tools": [
+   "read_page"
+  ],
+  "errors": [
+   "read_page: Error: open only URLs from search results or the user's question"
+  ]
+ }
+}

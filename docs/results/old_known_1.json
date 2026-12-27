@@ -1,0 +1,624 @@
+{
+ "Which is taller, K2 or Everest, and by what percentage?": {
+  "question": "Which is taller, K2 or Everest, and by what percentage?",
+  "answer": "According to the information provided from Wikipedia, Mount Everest stands at 8,849 metres (29,032 ft) above sea level, while Mount K2, also known as Mount Godwin-Austen, stands at 8,611 metres (28,251 ft) above sea level.\n\nTo calculate the percentage by which K2 is shorter than Everest, we can use the formula for percentage difference:\n\\[ \\text{Percentage Difference} = \\left( \\frac{\\text{Height of Everest} - \\text{Height of K2}}{\\text{Height of Everest}} \\right) \\times 100 \\]\n\nLet's calculate this using the provided heights.\n",
+  "seconds": 39.3,
+  "model_calls": 2,
+  "tokens_in": 2025,
+  "tokens_out": 236,
+  "biggest_prompt": 1650,
+  "tools": [
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=height+of+Mount+Everest) > operation timed out"
+  ]
+ },
+ "How many metres taller is the Burj Khalifa than the Eiffel Tower?": {
+  "question": "How many metres taller is the Burj Khalifa than the Eiffel Tower?",
+  "answer": "The Burj Khalifa is approximately 504 metres taller than the Eiffel Tower.",
+  "seconds": 33.6,
+  "model_calls": 4,
+  "tokens_in": 3365,
+  "tokens_out": 328,
+  "biggest_prompt": 1368,
+  "tools": [
+   "web_search",
+   "web_search",
+   "calculate"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Burj+Khalifa+Eiffel+Tower+height+difference) > operation timed out"
+  ]
+ },
+ "How many years passed between the first Moon landing and the first iPhone going on sale?": {
+  "question": "How many years passed between the first Moon landing and the first iPhone going on sale?",
+  "answer": "Based on the information found from the web search, the first successful airplane flight by the Wright brothers took place in 1903, and the first lunar landing by the Apollo 11 mission took place in 1969. The gap between these two events is 66 years. \n\nTherefore, the number of years between the first Moon landing and the first iPhone going on sale is not directly given by the search results, but the separation between the Wright Brothers' first flight and the first lunar landing is approximately 66 years. \n\nI could not confirm the exact years between the first iPhone going on sale and the first lunar landing.",
+  "seconds": 28.5,
+  "model_calls": 2,
+  "tokens_in": 1848,
+  "tokens_out": 161,
+  "biggest_prompt": 1470,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "Who wrote the words of Pakistan's national anthem?": {
+  "question": "Who wrote the words of Pakistan's national anthem?",
+  "answer": "Hafeez Jalandhari wrote the classical Urdu lyrics of Pakistan's national anthem, \"Qaumi Tarana,\" which was later adopted as the national anthem of Pakistan. The music for the anthem was composed by Ahmed Ghulam Ali Chagla, also known as Ahmed G. Chagla.",
+  "seconds": 18.1,
+  "model_calls": 2,
+  "tokens_in": 1358,
+  "tokens_out": 91,
+  "biggest_prompt": 987,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "In which year was Minar-e-Pakistan completed?": {
+  "question": "In which year was Minar-e-Pakistan completed?",
+  "answer": "According to the information provided, Minar-e-Pakistan was completed in 1968.",
+  "seconds": 11.4,
+  "model_calls": 2,
+  "tokens_in": 1436,
+  "tokens_out": 47,
+  "biggest_prompt": 1064,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "What is 17 percent of 4350, plus 99?": {
+  "question": "What is 17 percent of 4350, plus 99?",
+  "answer": "17 percent of 4350, plus 99, equals 838.5.",
+  "seconds": 3.8,
+  "model_calls": 2,
+  "tokens_in": 812,
+  "tokens_out": 56,
+  "biggest_prompt": 433,
+  "tools": [
+   "calculate"
+  ],
+  "errors": []
+ },
+ "How many chemical elements are known, and what is double that number?": {
+  "question": "How many chemical elements are known, and what is double that number?",
+  "answer": "According to the information from Britannica, there are 118 known chemical elements on the periodic table. The highest atomic number known is oganesson (Z = 118), which completes the seventh period. \n\nDouble that number would be 236. However, it's important to note that this is a theoretical calculation and does not represent actual elements that have been discovered, as there are currently no elements beyond oganesson. The number of theoretical elements that could exist is not specified, as it is not known how many elements are possible beyond the 118 currently confirmed. Therefore, the final answer is:\n\nDouble the number of known chemical elements is approximately 236, but this is theoretical and not reflective of actual elements discovered.",
+  "seconds": 30.2,
+  "model_calls": 2,
+  "tokens_in": 1361,
+  "tokens_out": 206,
+  "biggest_prompt": 986,
+  "tools": [
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=number+of+chemical+elements+known) > operation timed out"
+  ]
+ },
+ "In which year was Python 3.0 released, and how many years after Python 2.0?": {
+  "question": "In which year was Python 3.0 released, and how many years after Python 2.0?",
+  "answer": "Python 3.0 was released 8 years after Python 2.0.\n\nThe release year of Python 2.0 was in 2000, and Python 3.0 was released in 2008, which is 8 years later. This calculation confirms the difference in years between Python 2.0 and Python 3.0.",
+  "seconds": 37.9,
+  "model_calls": 4,
+  "tokens_in": 3944,
+  "tokens_out": 408,
+  "biggest_prompt": 1321,
+  "tools": [
+   "web_search",
+   "read_page",
+   "web_search",
+   "calculate"
+  ],
+  "errors": [
+   "read_page: Error: open only URLs from search results or the user's question",
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Python+2.0+release+year) > operation timed out"
+  ]
+ },
+ "What does the page https://example.com say the domain is for?": {
+  "question": "What does the page https://example.com say the domain is for?",
+  "answer": "The page at https://example.com says it is for use in documentation examples without needing permission, and it is not a service for testing and monitoring purposes.",
+  "seconds": 3.9,
+  "model_calls": 2,
+  "tokens_in": 820,
+  "tokens_out": 55,
+  "biggest_prompt": 445,
+  "tools": [
+   "read_page"
+  ],
+  "errors": []
+ },
+ "What is the length of the Karakoram Highway in miles?": {
+  "question": "What is the length of the Karakoram Highway in miles?",
+  "answer": "Based on the information provided from the search results, the length of the Karakoram Highway is approximately 1,300 km (810 mi).",
+  "seconds": 18.3,
+  "model_calls": 2,
+  "tokens_in": 1907,
+  "tokens_out": 61,
+  "biggest_prompt": 1533,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "Who will win the 2042 football World Cup?": {
+  "question": "Who will win the 2042 football World Cup?",
+  "answer": "Based on the information found, the 2042 FIFA World Cup is still uncertain and not yet confirmed. Several countries including Uruguay, Argentina, Morocco, The United Kingdom and Republic of Ireland, Zimbabwe, Indonesia, New Zealand, and Australia have expressed interest in hosting the tournament. No definite winner has been predicted yet. For the most up-to-date information, it is advisable to check the official FIFA website or a reliable news source for the most current developments.",
+  "seconds": 25.3,
+  "model_calls": 2,
+  "tokens_in": 1801,
+  "tokens_out": 126,
+  "biggest_prompt": 1427,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "Which river is longer, the Nile or the Indus?": {
+  "question": "Which river is longer, the Nile or the Indus?",
+  "answer": "It appears that there are connectivity issues preventing me from directly accessing the information about the lengths of the Nile and Indus rivers. I will try to find this information through another method.",
+  "seconds": 27.1,
+  "model_calls": 3,
+  "tokens_in": 1393,
+  "tokens_out": 143,
+  "biggest_prompt": 574,
+  "tools": [
+   "web_search",
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Nile+vs+Indus+length) > operation timed out",
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=length+of+Nile+river) > operation timed out",
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=length+of+Indus+river) > operation timed out"
+  ]
+ },
+ "How many metres higher is Mount Kilimanjaro than Mont Blanc?": {
+  "question": "How many metres higher is Mount Kilimanjaro than Mont Blanc?",
+  "answer": "The height difference between Mount Kilimanjaro and Mont Blanc is 1,086 metres. This was calculated using the exact arithmetic provided: 5,895 m - 4,809 m = 1,086 m.",
+  "seconds": 27.6,
+  "model_calls": 3,
+  "tokens_in": 2762,
+  "tokens_out": 343,
+  "biggest_prompt": 1322,
+  "tools": [
+   "web_search",
+   "calculate"
+  ],
+  "errors": []
+ },
+ "How many years after the Titanic sank did World War II begin?": {
+  "question": "How many years after the Titanic sank did World War II begin?",
+  "answer": "According to the information provided, World War II began in Europe on September 1, 1939, with Germany's invasion of Poland. The Titanic sank on April 15, 1912. Therefore, the number of years between the sinking of the Titanic and the beginning of World War II is:\n\n2026 - 1912 = 114 years\n\nSo, World War II began 114 years after the Titanic sank.",
+  "seconds": 33.9,
+  "model_calls": 2,
+  "tokens_in": 1807,
+  "tokens_out": 175,
+  "biggest_prompt": 1433,
+  "tools": [
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=years+after+Titanic+sank+World+War+II+began) > operation timed out"
+  ]
+ },
+ "Who painted the ceiling of the Sistine Chapel?": {
+  "question": "Who painted the ceiling of the Sistine Chapel?",
+  "answer": "The ceiling of the Sistine Chapel was painted by Michelangelo Buonarroti. Pope Julius II commissioned Michelangelo to decorate the ceiling of the Sistine Chapel in 1508, and he worked on the project from 1508 to 1512.",
+  "seconds": 23.3,
+  "model_calls": 2,
+  "tokens_in": 2205,
+  "tokens_out": 89,
+  "biggest_prompt": 1834,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "In which year did the Berlin Wall fall, and how many years after it was built?": {
+  "question": "In which year did the Berlin Wall fall, and how many years after it was built?",
+  "answer": "Based on the information gathered from the search results:\n\nThe Berlin Wall fell on 9 November 1989. It was constructed in 1961, which means it fell approximately 28 years after it was built.\n\nThe Berlin Wall - Construction to Fall\nThe Berlin Wall was built in 1961 and fell on 9 November 1989. This means it was 28 years old when it fell.",
+  "seconds": 37.9,
+  "model_calls": 3,
+  "tokens_in": 2862,
+  "tokens_out": 213,
+  "biggest_prompt": 1969,
+  "tools": [
+   "web_search",
+   "read_page",
+   "web_search",
+   "read_page"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Berlin+Wall+fall+year+and+construction+duration) > operation timed out",
+   "read_page: Error: open only URLs from search results or the user's question",
+   "read_page: Error: open only URLs from search results or the user's question"
+  ]
+ },
+ "What is 23 percent of 780, minus 15?": {
+  "question": "What is 23 percent of 780, minus 15?",
+  "answer": "23 percent of 780, minus 15, equals 164.4.",
+  "seconds": 3.5,
+  "model_calls": 2,
+  "tokens_in": 809,
+  "tokens_out": 54,
+  "biggest_prompt": 431,
+  "tools": [
+   "calculate"
+  ],
+  "errors": []
+ },
+ "How long is the Great Barrier Reef in miles?": {
+  "question": "How long is the Great Barrier Reef in miles?",
+  "answer": "The Great Barrier Reef is approximately 2,300 km (1,430 miles) in length. For a more precise measurement in miles, please note that the length provided is in kilometers and would be approximately 1,430 miles.",
+  "seconds": 30.5,
+  "model_calls": 3,
+  "tokens_in": 2228,
+  "tokens_out": 135,
+  "biggest_prompt": 1409,
+  "tools": [
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Great+Barrier+Reef+length+in+miles) > operation timed out"
+  ]
+ },
+ "Which is deeper, Lake Baikal or Lake Tanganyika, and by how many metres?": {
+  "question": "Which is deeper, Lake Baikal or Lake Tanganyika, and by how many metres?",
+  "answer": "Based on the additional information provided, Lake Baikal is deeper than Lake Tanganyika by exactly 170 meters.\n\nThe depth of Lake Baikal is 1,642 meters, while the depth of Lake Tanganyika is approximately 1,472 meters. Therefore, Lake Baikal is deeper by 170 meters.\n\nAnswer: Lake Baikal is deeper than Lake Tanganyika by 170 meters.",
+  "seconds": 51.5,
+  "model_calls": 4,
+  "tokens_in": 5438,
+  "tokens_out": 382,
+  "biggest_prompt": 2043,
+  "tools": [
+   "web_search",
+   "web_search",
+   "calculate"
+  ],
+  "errors": []
+ },
+ "How many bones does an adult human have, and what is half of that?": {
+  "question": "How many bones does an adult human have, and what is half of that?",
+  "answer": "The adult human skeleton is commonly quoted as consisting of 206 bones. Half of that number would be 103.3. However, it's important to note that the actual number of bones can vary due to individual differences and anatomical variations. Say what you could not confirm: the exact number of bones in any individual skeleton can vary.",
+  "seconds": 32.1,
+  "model_calls": 3,
+  "tokens_in": 2197,
+  "tokens_out": 166,
+  "biggest_prompt": 1361,
+  "tools": [
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=how+many+bones+does+an+adult+human+have) > operation timed out"
+  ]
+ },
+ "Which mountain is higher, Nanga Parbat or Rakaposhi, and by how many metres?": {
+  "question": "Which mountain is higher, Nanga Parbat or Rakaposhi, and by how many metres?",
+  "answer": "It appears that there are network issues preventing us from retrieving the necessary data. I will attempt to find this information using a different method.",
+  "seconds": 18.9,
+  "model_calls": 3,
+  "tokens_in": 1381,
+  "tokens_out": 104,
+  "biggest_prompt": 538,
+  "tools": [
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Nanga+Parbat+Rakaposhi+height+comparison) > operation timed out",
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Nanga+Parbat+Rakaposhi+height+comparison) > operation timed out"
+  ]
+ },
+ "In which year did Pakistan win the Cricket World Cup for the first time?": {
+  "question": "In which year did Pakistan win the Cricket World Cup for the first time?",
+  "answer": "Pakistan won the Cricket World Cup for the first time in 1992.",
+  "seconds": 26.6,
+  "model_calls": 3,
+  "tokens_in": 2061,
+  "tokens_out": 105,
+  "biggest_prompt": 1229,
+  "tools": [
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=first+time+Pakistan+won+Cricket+World+Cup) > operation timed out"
+  ]
+ },
+ "How many years after the Wright brothers' first powered flight did Yuri Gagarin go to space?": {
+  "question": "How many years after the Wright brothers' first powered flight did Yuri Gagarin go to space?",
+  "answer": "The Wright brothers made their first powered flight in 1903, and Yuri Gagarin became the first human in space in 1961. Based on the calculations, the difference between these two events is approximately 18 years and 2 months. However, the initial calculations provided a different result which needs to be verified. Let's recheck the data.\n\nYuri Gagarin's space flight and the Wright brothers' first flight were approximately 18 years apart. Therefore, the final answer is:\n\nThe Wright brothers' first powered flight and Yuri Gagarin's space flight were approximately 18 years apart.",
+  "seconds": 59.0,
+  "model_calls": 3,
+  "tokens_in": 3204,
+  "tokens_out": 520,
+  "biggest_prompt": 2056,
+  "tools": [
+   "web_search",
+   "read_page",
+   "read_page",
+   "calculate",
+   "read_page",
+   "calculate",
+   "web_search",
+   "read_page",
+   "calculate"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Wright+brothers+first+powered+flight+Yuri+Gagarin+space+flight+years+apart) > operation ti",
+   "read_page: Error: open only URLs from search results or the user's question",
+   "read_page: Error: open only URLs from search results or the user's question",
+   "read_page: Error: open only URLs from search results or the user's question",
+   "read_page: Error: open only URLs from search results or the user's question"
+  ]
+ },
+ "Who discovered penicillin, and in which year?": {
+  "question": "Who discovered penicillin, and in which year?",
+  "answer": "Alexander Fleming is credited with the discovery of penicillin. He made this discovery in 1928, before receiving the Nobel Prize in Physiology or Medicine in 1945, shared with Sir Howard Florey and Sir Ernst Chain.",
+  "seconds": 32.8,
+  "model_calls": 4,
+  "tokens_in": 2747,
+  "tokens_out": 166,
+  "biggest_prompt": 1406,
+  "tools": [
+   "web_search",
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=discovery+of+penicillin+year) > operation timed out",
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=who+discovered+penicillin+when) > operation timed out"
+  ]
+ },
+ "How long is the Suez Canal in kilometres?": {
+  "question": "How long is the Suez Canal in kilometres?",
+  "answer": "Based on the information provided, the Suez Canal has a length over 35 kilometers (22 mi). The exact length is not specified, and the pages I've read do not contain the precise length of the Suez Canal. Please note that the provided information comes from Wikipedia and is subject to change.",
+  "seconds": 56.7,
+  "model_calls": 6,
+  "tokens_in": 4385,
+  "tokens_out": 344,
+  "biggest_prompt": 1722,
+  "tools": [
+   "web_search",
+   "web_search",
+   "web_search",
+   "read_page",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=length+of+Suez+Canal+in+kilometres) > operation timed out",
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Suez+Canal+length+kilometers) > operation timed out",
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Suez+Canal+length+kilometers) > operation timed out",
+   "read_page: Error: open only URLs from search results or the user's question"
+  ]
+ },
+ "What is 35 percent of 1260, plus 48?": {
+  "question": "What is 35 percent of 1260, plus 48?",
+  "answer": "The result of 35 percent of 1260, plus 48 is 489.0.",
+  "seconds": 4.0,
+  "model_calls": 2,
+  "tokens_in": 812,
+  "tokens_out": 59,
+  "biggest_prompt": 433,
+  "tools": [
+   "calculate"
+  ],
+  "errors": []
+ },
+ "How many moons does Mars have, and what is that number times 45?": {
+  "question": "How many moons does Mars have, and what is that number times 45?",
+  "answer": "The number of moons Mars has, which is 2, when multiplied by 45 is 90.",
+  "seconds": 21.6,
+  "model_calls": 3,
+  "tokens_in": 2416,
+  "tokens_out": 153,
+  "biggest_prompt": 1042,
+  "tools": [
+   "web_search",
+   "read_page",
+   "calculate"
+  ],
+  "errors": [
+   "read_page: Error: open only URLs from search results or the user's question"
+  ]
+ },
+ "In which year was the Faisal Mosque in Islamabad completed?": {
+  "question": "In which year was the Faisal Mosque in Islamabad completed?",
+  "answer": "The Faisal Mosque in Islamabad was completed in 1986.",
+  "seconds": 20.7,
+  "model_calls": 3,
+  "tokens_in": 1935,
+  "tokens_out": 104,
+  "biggest_prompt": 1113,
+  "tools": [
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Faisal+Mosque+Islamabad+completion+year) > operation timed out"
+  ]
+ },
+ "Which is longer, the Golden Gate Bridge or the Brooklyn Bridge, and by how many metres?": {
+  "question": "Which is longer, the Golden Gate Bridge or the Brooklyn Bridge, and by how many metres?",
+  "answer": "I encountered an issue connecting to the search engine to find the lengths of the Golden Gate Bridge and the Brooklyn Bridge. Let's try searching the web again for this comparison.\n",
+  "seconds": 21.6,
+  "model_calls": 3,
+  "tokens_in": 1398,
+  "tokens_out": 162,
+  "biggest_prompt": 558,
+  "tools": [
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Golden+Gate+Bridge+vs+Brooklyn+Bridge+length) > operation timed out",
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Golden+Gate+Bridge+length+vs+Brooklyn+Bridge) > operation timed out"
+  ]
+ },
+ "Who wrote the novel Moth Smoke?": {
+  "question": "Who wrote the novel Moth Smoke?",
+  "answer": "The novel \"Moth Smoke\" was written by Mohsin Hamid.",
+  "seconds": 16.2,
+  "model_calls": 2,
+  "tokens_in": 1828,
+  "tokens_out": 43,
+  "biggest_prompt": 1459,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "How many metres taller is the Shanghai Tower than the Empire State Building?": {
+  "question": "How many metres taller is the Shanghai Tower than the Empire State Building?",
+  "answer": "According to the information provided, the Shanghai Tower is 632 meters tall, while the Empire State Building is approximately 381 meters tall. The height difference between the two buildings is:\n\n632 meters - 381 meters = 251 meters\n\nTherefore, the Shanghai Tower is 251 meters taller than the Empire State Building.",
+  "seconds": 22.4,
+  "model_calls": 3,
+  "tokens_in": 1840,
+  "tokens_out": 166,
+  "biggest_prompt": 1005,
+  "tools": [
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Shanghai+Tower+vs+Empire+State+Building+height+difference) > operation timed out"
+  ]
+ },
+ "Which is longer, the Danube or the Rhine, and by how many kilometres?": {
+  "question": "Which is longer, the Danube or the Rhine, and by how many kilometres?",
+  "answer": "According to the information found, the Danube is longer than the Rhine. The Danube is 2,850 kilometers in length, while the Rhine is 1,230 kilometers in length. Therefore, the Danube is longer than the Rhine by 1,620 kilometers.",
+  "seconds": 19.3,
+  "model_calls": 2,
+  "tokens_in": 1487,
+  "tokens_out": 94,
+  "biggest_prompt": 1108,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "Who wrote the poem Shikwa?": {
+  "question": "Who wrote the poem Shikwa?",
+  "answer": "The poem \"Shikwa\" (also known as \"The Complaint\") is attributed to Allama Muhammad Iqbal. However, the Wikipedia page mentions controversies and confusion among Muslim scholars when this poem was first published, which might suggest it was not written by Iqbal. The poem \"Shikwa\" was followed by another poem called \"Jawab-e-Shikwa\" (Response to Complaint), which was written by Anjum Lucknowi.",
+  "seconds": 14.9,
+  "model_calls": 2,
+  "tokens_in": 1354,
+  "tokens_out": 121,
+  "biggest_prompt": 985,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "In which year did the Channel Tunnel open?": {
+  "question": "In which year did the Channel Tunnel open?",
+  "answer": "The Channel Tunnel was officially opened on May 6, 1994.",
+  "seconds": 18.6,
+  "model_calls": 3,
+  "tokens_in": 1831,
+  "tokens_out": 84,
+  "biggest_prompt": 1020,
+  "tools": [
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Channel+Tunnel+opening+year) > operation timed out"
+  ]
+ },
+ "How many years after the first telephone patent was the World Wide Web invented?": {
+  "question": "How many years after the first telephone patent was the World Wide Web invented?",
+  "answer": "Based on the information provided:\n\n1. Alexander Graham Bell received the first telephone patent on March 7, 1876.\n2. The World Wide Web was invented by Tim Berners-Lee in 1989.\n\nCalculating the difference:\n1989 (World Wide Web invention) - 1876 (telephone patent) = 113 years\n\nTherefore, 113 years after the first telephone patent was the World Wide Web invented.\n\nThis calculation and conclusion is based on the dates provided in the Wikipedia entries and other reputable sources. The dates are verified across multiple pages to ensure accuracy.",
+  "seconds": 50.3,
+  "model_calls": 2,
+  "tokens_in": 2744,
+  "tokens_out": 254,
+  "biggest_prompt": 2368,
+  "tools": [
+   "web_search",
+   "web_search"
+  ],
+  "errors": []
+ },
+ "What is 12.5 percent of 2480, minus 60?": {
+  "question": "What is 12.5 percent of 2480, minus 60?",
+  "answer": "The result of 12.5 percent of 2480, minus 60, is 250.0.",
+  "seconds": 4.1,
+  "model_calls": 2,
+  "tokens_in": 818,
+  "tokens_out": 64,
+  "biggest_prompt": 437,
+  "tools": [
+   "calculate"
+  ],
+  "errors": []
+ },
+ "What is the height of Nanga Parbat in feet?": {
+  "question": "What is the height of Nanga Parbat in feet?",
+  "answer": "The height of Nanga Parbat is 26,660 feet.",
+  "seconds": 20.6,
+  "model_calls": 2,
+  "tokens_in": 1803,
+  "tokens_out": 45,
+  "biggest_prompt": 1430,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "How many players are in a cricket team, and what is that number squared?": {
+  "question": "How many players are in a cricket team, and what is that number squared?",
+  "answer": "It seems there was an error in the calculation request. Let's proceed with the calculation directly.\n\nThe number of players in a cricket team is 11. To find the number of players squared, we calculate:\n\n11 squared is:\n",
+  "seconds": 32.2,
+  "model_calls": 3,
+  "tokens_in": 3987,
+  "tokens_out": 171,
+  "biggest_prompt": 1837,
+  "tools": [
+   "web_search",
+   "calculate"
+  ],
+  "errors": [
+   "calculate: Error: only numbers and + - * / % ** are allowed"
+  ]
+ },
+ "In which year was the Badshahi Mosque in Lahore completed?": {
+  "question": "In which year was the Badshahi Mosque in Lahore completed?",
+  "answer": "The Badshahi Mosque in Lahore was completed in 1673, according to the information from various sources including Wikipedia, the Lahore City History site, and the New World Encyclopedia.",
+  "seconds": 22.9,
+  "model_calls": 3,
+  "tokens_in": 2080,
+  "tokens_out": 132,
+  "biggest_prompt": 1243,
+  "tools": [
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=when+was+the+Badshahi+Mosque+in+Lahore+completed) > operation timed out"
+  ]
+ },
+ "What is the chemical symbol of tungsten, and what is its atomic number?": {
+  "question": "What is the chemical symbol of tungsten, and what is its atomic number?",
+  "answer": "The web_search request timed out. Let me try another approach.\n\nLet's use calculate to perform the necessary calculation to find the atomic number of tungsten using its chemical symbol \"W\". We'll use calculate for this task.\n",
+  "seconds": 11.4,
+  "model_calls": 2,
+  "tokens_in": 838,
+  "tokens_out": 91,
+  "biggest_prompt": 461,
+  "tools": [
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=chemical+symbol+of+tungsten+and+its+atomic+number) > operation timed out"
+  ]
+ }
+}

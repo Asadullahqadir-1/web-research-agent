@@ -1,0 +1,303 @@
+{
+ "What is 18 percent of 950, plus 27?": {
+  "question": "What is 18 percent of 950, plus 27?",
+  "answer": "The value of 18 percent of 950, plus 27 is 198.0.",
+  "seconds": 19.9,
+  "model_calls": 2,
+  "tokens_in": 809,
+  "tokens_out": 57,
+  "biggest_prompt": 431,
+  "tools": [
+   "calculate"
+  ],
+  "errors": []
+ },
+ "What is 47 times 36, minus 292?": {
+  "question": "What is 47 times 36, minus 292?",
+  "answer": "The result of 47 times 36, minus 292 is 1400.",
+  "seconds": 8.7,
+  "model_calls": 2,
+  "tokens_in": 802,
+  "tokens_out": 51,
+  "biggest_prompt": 425,
+  "tools": [
+   "calculate"
+  ],
+  "errors": []
+ },
+ "Who wrote the novel Pride and Prejudice?": {
+  "question": "Who wrote the novel Pride and Prejudice?",
+  "answer": "Jane Austen wrote the novel \"Pride and Prejudice\". The information is available from various sources including Wikipedia, Britannica, BBC, and Folger Shakespeare Library. Jane Austen began writing the novel in 1796-1797 and revised it in 1811-1812.",
+  "seconds": 48.8,
+  "model_calls": 3,
+  "tokens_in": 1833,
+  "tokens_out": 148,
+  "biggest_prompt": 1002,
+  "tools": [
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Who+wrote+the+novel+Pride+and+Prejudice%3F) > operation timed out"
+  ]
+ },
+ "Which planet is the largest in the Solar System, and how many letters does its name have?": {
+  "question": "Which planet is the largest in the Solar System, and how many letters does its name have?",
+  "answer": "Jupiter is the largest planet in the Solar System. Its name consists of 5 letters.",
+  "seconds": 27.0,
+  "model_calls": 2,
+  "tokens_in": 1300,
+  "tokens_out": 57,
+  "biggest_prompt": 920,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "In which year was the Eiffel Tower completed?": {
+  "question": "In which year was the Eiffel Tower completed?",
+  "answer": "The Eiffel Tower was completed in 1889.",
+  "seconds": 64.5,
+  "model_calls": 4,
+  "tokens_in": 2885,
+  "tokens_out": 161,
+  "biggest_prompt": 1537,
+  "tools": [
+   "web_search",
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Year+Eiffel+Tower+completed) > operation timed out",
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=when+was+the+Eiffel+Tower+completed) > operation timed out"
+  ]
+ },
+ "How many years passed between the end of World War I and the start of World War II?": {
+  "question": "How many years passed between the end of World War I and the start of World War II?",
+  "answer": "The interwar period lasted from 11 November 1918 to 1 September 1939. This period spanned 20 years, 9 months, and 21 days. Therefore, 21 years passed between the end of World War I and the start of World War II.",
+  "seconds": 44.7,
+  "model_calls": 2,
+  "tokens_in": 1748,
+  "tokens_out": 99,
+  "biggest_prompt": 1368,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "How high is Mount Fuji in metres?": {
+  "question": "How high is Mount Fuji in metres?",
+  "answer": "Based on the information found through various sources, Mount Fuji stands at a height of 3,776 meters (12,389 feet) tall. This makes it the highest mountain in Japan.",
+  "seconds": 150.6,
+  "model_calls": 8,
+  "tokens_in": 6796,
+  "tokens_out": 454,
+  "biggest_prompt": 2364,
+  "tools": [
+   "web_search",
+   "web_search",
+   "web_search",
+   "read_page",
+   "web_search",
+   "web_search",
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=height+of+Mount+Fuji+in+metres) > operation timed out",
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=height+of+Mount+Fuji+in+meters) > operation timed out",
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=height+of+Mount+Fuji+in+metres) > operation timed out",
+   "read_page: Error: open only URLs from search results or the user's question",
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=height+of+Mount+Fuji+in+meters) > operation timed out",
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=height+of+Mount+Fuji+in+meters) > operation timed out",
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=height+of+Mount+Fuji+in+metres) > operation timed out"
+  ]
+ },
+ "Who invented the World Wide Web?": {
+  "question": "Who invented the World Wide Web?",
+  "answer": "Tim Berners-Lee, a British scientist, invented the World Wide Web in 1989, while working at CERN.",
+  "seconds": 31.7,
+  "model_calls": 2,
+  "tokens_in": 1492,
+  "tokens_out": 55,
+  "biggest_prompt": 1124,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "In which year did Pakistan become independent, and how many years before the first Moon landing was that?": {
+  "question": "In which year did Pakistan become independent, and how many years before the first Moon landing was that?",
+  "answer": "Pakistan became independent in 1947, which was 22 years before the first Moon landing in 1969. This information was calculated using the calculate tool.\n\n{\n  \"name\": \"calculate\",\n  \"arguments\": {\n    \"expression\": \"(2012 - 1969)\"\n  }\n}",
+  "seconds": 140.9,
+  "model_calls": 4,
+  "tokens_in": 5704,
+  "tokens_out": 472,
+  "biggest_prompt": 2421,
+  "tools": [
+   "web_search",
+   "web_search",
+   "web_search",
+   "web_search",
+   "web_search",
+   "calculate"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Year+Pakistan+became+independent) > operation timed out",
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=How+many+years+before+first+moon+landing+was+Pakistan+independent) > operation timed out",
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=When+did+Pakistan+become+independent%3F) > operation timed out"
+  ]
+ },
+ "What is the capital of Australia?": {
+  "question": "What is the capital of Australia?",
+  "answer": "The capital of Australia is Canberra.",
+  "seconds": 24.4,
+  "model_calls": 2,
+  "tokens_in": 1569,
+  "tokens_out": 30,
+  "biggest_prompt": 1201,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "Which river is longer, the Amazon or the Mississippi?": {
+  "question": "Which river is longer, the Amazon or the Mississippi?",
+  "answer": "According to recent studies and advancements in mapping and measurement technology, the Amazon River is definitively longer than the Mississippi River. This fact was once debated, but now there is compelling evidence supporting the Amazon's length.",
+  "seconds": 28.1,
+  "model_calls": 2,
+  "tokens_in": 1286,
+  "tokens_out": 67,
+  "biggest_prompt": 914,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "In which year was the first Harry Potter book published?": {
+  "question": "In which year was the first Harry Potter book published?",
+  "answer": "The first Harry Potter book, \"Harry Potter and the Philosopher's Stone\" was published in the United Kingdom on June 26, 1997 by Bloomsbury. It was published in the United States the following year under the title \"Harry Potter and the Sorcerer's Stone\".",
+  "seconds": 32.1,
+  "model_calls": 2,
+  "tokens_in": 1331,
+  "tokens_out": 90,
+  "biggest_prompt": 959,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "Who was the first woman to win a Nobel Prize, and in which year?": {
+  "question": "Who was the first woman to win a Nobel Prize, and in which year?",
+  "answer": "The first woman to win a Nobel Prize was Marie Curie, and she won it in 1903.",
+  "seconds": 50.9,
+  "model_calls": 2,
+  "tokens_in": 1864,
+  "tokens_out": 130,
+  "biggest_prompt": 1487,
+  "tools": [
+   "web_search",
+   "read_page",
+   "calculate"
+  ],
+  "errors": [
+   "read_page: Error: open only URLs from search results or the user's question"
+  ]
+ },
+ "How deep is the Mariana Trench in metres?": {
+  "question": "How deep is the Mariana Trench in metres?",
+  "answer": "The bottom of the Mariana Trench is about 35,876 feet (10,935 meters) deep, making it deeper than Mount Everest is tall.",
+  "seconds": 37.3,
+  "model_calls": 2,
+  "tokens_in": 1889,
+  "tokens_out": 66,
+  "biggest_prompt": 1517,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "Who ordered the construction of the Taj Mahal?": {
+  "question": "Who ordered the construction of the Taj Mahal?",
+  "answer": "The construction of the Taj Mahal was ordered by Shah Jahan, the fifth Mughal emperor. Multiple sources confirm this, including Britannica and IndiaLegacy.",
+  "seconds": 28.4,
+  "model_calls": 2,
+  "tokens_in": 1319,
+  "tokens_out": 62,
+  "biggest_prompt": 948,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "What is the chemical symbol of gold, and what is double its atomic number?": {
+  "question": "What is the chemical symbol of gold, and what is double its atomic number?",
+  "answer": "The chemical symbol of gold is Au. Its atomic number is 79. Therefore, double its atomic number is 79 * 2 = 158.\n\n158\nhttps://www.britannica.com/science/gold-chemical-element",
+  "seconds": 35.5,
+  "model_calls": 2,
+  "tokens_in": 1600,
+  "tokens_out": 104,
+  "biggest_prompt": 1223,
+  "tools": [
+   "web_search"
+  ],
+  "errors": []
+ },
+ "Which is higher, Mount Kenya or Mount Elbrus, and by how many metres?": {
+  "question": "Which is higher, Mount Kenya or Mount Elbrus, and by how many metres?",
+  "answer": "Based on the information provided:\n\n- Mount Elbrus has a height of 5,642 m (18,510 ft).\n- Mount Kenya's peak height is not provided directly in the sources I could access.\n\nSince the height of Mount Kenya is not specified in the given Wikipedia link, I cannot compare it directly. I recommend checking another source or database for the exact height of Mount Kenya to determine which mountain is higher.",
+  "seconds": 63.1,
+  "model_calls": 2,
+  "tokens_in": 1932,
+  "tokens_out": 143,
+  "biggest_prompt": 1553,
+  "tools": [
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Mount+Kenya+vs+Mount+Elbrus+height+difference) > operation timed out"
+  ]
+ },
+ "In which city is the Badshahi Mosque?": {
+  "question": "In which city is the Badshahi Mosque?",
+  "answer": "The Badshahi Mosque is located in Lahore, Punjab, Pakistan.",
+  "seconds": 36.4,
+  "model_calls": 3,
+  "tokens_in": 1851,
+  "tokens_out": 94,
+  "biggest_prompt": 1037,
+  "tools": [
+   "web_search",
+   "web_search"
+  ],
+  "errors": [
+   "web_search: Error: error sending request for url (https://www.mojeek.com/search?q=Badshahi+Mosque+city) > operation timed out"
+  ]
+ },
+ "How long is a marathon in kilometres, and what is half of that?": {
+  "question": "How long is a marathon in kilometres, and what is half of that?",
+  "answer": "A marathon is 42.195 kilometres (or 26.2 miles) long. Half of that distance is 21.0975 kilometres (or 13.1 miles).",
+  "seconds": 61.1,
+  "model_calls": 2,
+  "tokens_in": 2065,
+  "tokens_out": 112,
+  "biggest_prompt": 1689,
+  "tools": [
+   "web_search",
+   "web_search"
+  ],
+  "errors": []
+ },
+ "Who will win the 2050 Cricket World Cup?": {
+  "question": "Who will win the 2050 Cricket World Cup?",
+  "answer": "Finding a reliable source to predict the outcome of the 2050 Cricket World Cup is challenging as this information does not exist in current databases. For such futuristic events, predictions are speculative and not grounded in historical or current data.\n\nI couldn't find any factual information to confirm the outcome of the 2050 Cricket World Cup. What specific predictions or sources would you like to verify or explore further?",
+  "seconds": 12.1,
+  "model_calls": 1,
+  "tokens_in": 374,
+  "tokens_out": 84,
+  "biggest_prompt": 374,
+  "tools": [],
+  "errors": []
+ }
+}
