@@ -186,3 +186,13 @@ def test_wikipedia_puts_the_page_that_was_asked_for_first(monkeypatch):
 ])
 def test_names_in_a_query_are_found(query, names):
     assert tools.names_in(query) == names
+
+
+def test_the_fact_box_is_read_and_only_the_useful_rows_are_given():
+    parser = tools.FactBox()
+    parser.feed('<table class="infobox vcard"><tr><th colspan="2">Rakaposhi</th></tr><tr><th>Elevation</th>'
+                '<td><style>.x{}</style>7,788 m<sup>[1]</sup><br>(25,551 ft)</td></tr>'
+                '<tr><th>Country</th><td>Pakistan</td></tr></table><table><tr><th>No</th><td>5 m</td></tr></table>')
+    assert parser.rows == ["- Elevation: 7,788 m (25,551 ft)", "- Country: Pakistan"]
+    found = tools.passages("\n".join(parser.rows) + "\nRakaposhi is a mountain in Pakistan.", "Rakaposhi height")
+    assert found == "- Elevation: 7,788 m (25,551 ft)\nRakaposhi is a mountain in Pakistan."

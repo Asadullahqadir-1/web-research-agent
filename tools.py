@@ -46,6 +46,9 @@ def calculate(expression: str) -> str:
 
 
 # ---------- web pages ----------
+FACT = "- "  # how a line from a fact box starts
+
+
 class TextExtractor(HTMLParser):
     SKIP = {"script", "style", "noscript", "svg", "nav", "footer"}
 
@@ -65,6 +68,52 @@ class TextExtractor(HTMLParser):
             self.parts.append(data.strip())
 
 
+class FactBox(HTMLParser):
+    """The box beside a Wikipedia article: "Elevation: 7,788 m". The plain text of the page leaves it out."""
+    HIDDEN = {"style", "script", "sup"}
+
+    def __init__(self):
+        super().__init__()
+        self.rows, self.cells, self.depth, self.hidden, self.done = [], [], 0, 0, False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "table" and not self.done and (self.depth or "infobox" in (dict(attrs).get("class") or "")):
+            self.depth += 1
+        elif self.depth:
+            self.hidden += tag in self.HIDDEN
+            if tag in ("th", "td"):
+                self.cells.append("")
+            elif tag in ("br", "li", "div") and self.cells:
+                self.cells[-1] += " "
+
+    def handle_endtag(self, tag):
+        if not self.depth:
+            return
+        if tag in self.HIDDEN and self.hidden:
+            self.hidden -= 1
+        if tag == "tr":
+            cells = [" ".join(cell.split()) for cell in self.cells]
+            if len(cells) == 2 and all(cells):
+                self.rows.append(f"{FACT}{cells[0]}: {cells[1][:120]}")
+            self.cells = []
+        if tag == "table":
+            self.depth -= 1
+            self.done = not self.depth
+
+    def handle_data(self, data):
+        if self.depth and self.cells and not self.hidden:
+            self.cells[-1] += data
+
+
+def fact_box(title: str) -> str:
+    try:
+        parser = FactBox()
+        parser.feed(ask_wikipedia(action="parse", page=title, prop="text", section=0, redirects=1)["text"]["*"])
+        return "\n".join(parser.rows)
+    except Exception:  # many pages have none, and the text of the page is enough then
+        return ""
+
+
 def check_public(url: str) -> None:
     """Refuse addresses inside the user's own machine or network."""
     parts = urlsplit(url)
@@ -80,7 +129,7 @@ def fetch_page(url: str, client: httpx.Client | None = None) -> str:
     if client is None and url.startswith(WIKIPEDIA):  # clean text, without the menus of the page
         title = unquote(url.removeprefix(WIKIPEDIA)).split("#")[0]
         pages = ask_wikipedia(prop="extracts", explaintext=1, redirects=1, titles=title)["pages"]
-        return next(iter(pages.values())).get("extract") or ""
+        return f"{fact_box(title)}\n{next(iter(pages.values())).get('extract') or ''}".strip()
     client = client or httpx.Client(timeout=15, headers={"User-Agent": USER_AGENT})
     with client:
         for _ in range(5):
@@ -125,7 +174,8 @@ def ask_wikipedia(**params) -> dict:
             break
         time.sleep(min(float(r.headers.get("retry-after") or wait), 10))
     r.raise_for_status()
-    return r.json()["query"]
+    data = r.json()
+    return data.get("query") or data["parse"]
 
 
 def names_in(query: str) -> list[str]:
@@ -195,6 +245,12 @@ NUMBERS = (
 
 def passages(text: str, query: str, most: int = 700) -> str:
     """The parts of a page that are about the query, in their order. A whole page costs a slow model minutes."""
+    asked = words_of(query)
+    wanted = next((number for ask, number in NUMBERS if re.search(ask, query.lower())), None)
+    lines = text.split("\n")
+    facts = [x for x in lines if x.startswith(FACT) and (words_of(x) & asked or wanted and re.search(wanted, x))]
+    facts = "\n".join(sorted(facts, key=lambda x: -len(words_of(x) & asked))[:6])[:400]
+    text = "\n".join(x for x in lines if not x.startswith(FACT))
     sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])|\n+", text) if len(s.strip()) > 2]
     # Short pieces are joined, because "Length" and "1,300 km" say nothing apart
     parts = [""]
@@ -202,15 +258,12 @@ def passages(text: str, query: str, most: int = 700) -> str:
         if len(parts[-1]) + len(sentence) > 280 and parts[-1]:
             parts.append("")
         parts[-1] = f"{parts[-1]} {sentence}".strip()[:450]
-    asked = words_of(query)
     found = [words_of(pair) & asked for pair in parts]
     # A word that is everywhere on the page says little about where the answer is
     worth = {word: 1 / (1 + sum(word in f for f in found)) for word in asked}
 
-    wanted = next((number for ask, number in NUMBERS if re.search(ask, query.lower())), r"\d")
-
     def score(i: int) -> float:
-        return sum(worth[word] for word in found[i]) * (2 if re.search(wanted, parts[i]) else 1)
+        return sum(worth[word] for word in found[i]) * (2 if re.search(wanted or r"\d", parts[i]) else 1)
 
     best, size = {0}, len(parts[0])  # a page starts with what matters most
     for i in sorted(range(len(parts)), key=score, reverse=True):
@@ -219,7 +272,7 @@ def passages(text: str, query: str, most: int = 700) -> str:
         if i not in best:
             best.add(i)
             size += len(parts[i])
-    return "\n".join(parts[i] for i in sorted(best))
+    return "\n".join([facts] * bool(facts) + [parts[i] for i in sorted(best)])
 
 
 # ---------- the toolbox ----------
