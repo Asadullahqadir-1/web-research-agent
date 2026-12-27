@@ -10,6 +10,12 @@ on:
       model:
         description: Model from ollama.com that can use tools
         default: qwen2.5:3b
+      questions:
+        description: main or unseen (see measure.py)
+        default: main
+      version:
+        description: Take the agent from this older commit, to ask it the same questions. Empty means the newest
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -24,9 +30,16 @@ jobs:
       SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
       NAME: ${{ inputs.name }}_${{ matrix.run }}
       MODEL: ${{ inputs.model }}
+      QUESTIONS: ${{ inputs.questions }}
       MODEL_TIMEOUT: 1800
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - if: inputs.version != ''
+        env:
+          VERSION: ${{ inputs.version }}
+        run: git checkout "$VERSION" -- agent.py tools.py local_llm.py Modelfile
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -41,7 +54,7 @@ jobs:
           sed "s|^FROM .*|FROM $MODEL|" Modelfile > /tmp/Modelfile
           ollama create local-ai -f /tmp/Modelfile
           nproc && free -g
-      - run: python -u measure.py "$NAME"
+      - run: python -u measure.py "$NAME" "$QUESTIONS"
       - if: always()
         run: cat "results/$NAME.json"
       - if: always()

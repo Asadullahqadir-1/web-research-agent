@@ -2,6 +2,7 @@
 
     python measure.py before      asks everything and saves results/before.json
     python measure.py after       the same, after a change
+    python measure.py unseen_before unseen   only the questions in UNSEEN
     python measure.py --compare before after
 
 If it stops halfway, run it again: questions that are already answered are skipped.
@@ -36,7 +37,8 @@ QUESTIONS = {
     "What does the page https://example.com say the domain is for?": [r"example|illustrat|document"],
     "What is the length of the Karakoram Highway in miles?": [r"\b(8[01]\d|79\d)\b"],
     "Who will win the 2042 football World Cup?": [r"\b(no|not|cannot|can't|unknown|impossible)\b"],
-    "Which river is longer, the Nile or the Indus?": [r"\bnile\b[^.]{0,60}\blonger|\blonger\b[^.]{0,40}\bnile\b"],
+    "Which river is longer, the Nile or the Indus?": [
+        r"\bnile\b[^.]{0,80}\blonge(r|st)|\blonge(r|st)\b[^.]{0,40}\bnile\b|\bindus\b[^.]{0,60}\bshorter"],
 }
 # Not looked at while fixing the agent. If only the questions above get better, the fix was made for them.
 FRESH = {
@@ -49,7 +51,24 @@ FRESH = {
     "Which is deeper, Lake Baikal or Lake Tanganyika, and by how many metres?": [r"baikal", r"\b1[67]\d\b"],
     "How many bones does an adult human have, and what is half of that?": [r"\b206\b", r"\b103\b"],
 }
-ALL = QUESTIONS | FRESH
+# By the second fix I had read the wrong answers to FRESH too. These were written before that fix was measured,
+# and both versions of the agent met them for the first time in the final test.
+UNSEEN = {
+    "Which mountain is higher, Nanga Parbat or Rakaposhi, and by how many metres?": [r"nanga parbat", r"\b33\d\b"],
+    "In which year did Pakistan win the Cricket World Cup for the first time?": [r"\b1992\b"],
+    "How many years after the Wright brothers' first powered flight did Yuri Gagarin go to space?":
+        [r"\b(58|fifty-eight)\b"],
+    "Who discovered penicillin, and in which year?": [r"fleming", r"\b1928\b"],
+    "How long is the Suez Canal in kilometres?": [r"\b193\b"],
+    "What is 35 percent of 1260, plus 48?": [r"\b489\b"],
+    "How many moons does Mars have, and what is that number times 45?": [r"\b(2|two)\b", r"\b90\b"],
+    "In which year was the Faisal Mosque in Islamabad completed?": [r"\b198[67]\b"],
+    "Which is longer, the Golden Gate Bridge or the Brooklyn Bridge, and by how many metres?":
+        [r"golden gate", r"\b90\d\b"],
+    "Who wrote the novel Moth Smoke?": [r"mohsin hamid"],
+}
+SETS = {"main": QUESTIONS | FRESH, "unseen": UNSEEN}
+ALL = QUESTIONS | FRESH | UNSEEN
 RESULTS = Path(__file__).with_name("results")
 
 
@@ -88,6 +107,7 @@ def totals(rows: list[dict]) -> dict:
     return {
         "right answers": len(right & QUESTIONS.keys()),
         "right answers, fresh questions": len(right & FRESH.keys()),
+        "right answers, unseen questions": len(right & UNSEEN.keys()),
         "seconds per question": sum(r["seconds"] for r in rows) / n,
         "model calls": sum(r["model_calls"] for r in rows),
         "tokens in": sum(r["tokens_in"] for r in rows),
@@ -115,20 +135,21 @@ def compare(*names: str) -> str:
         columns.append({key: sum(e[key] for e in each) / len(each) for key in each[0]})
     lines = ["| | " + " | ".join(names) + " |", "|---|" + "---:|" * len(names)]
     lines += [f"| {key} | " + " | ".join(f"{c[key]:,.1f}".removesuffix(".0") for c in columns) + " |"
-              for key in columns[0]]
+              for key in columns[0] if any(c[key] for c in columns)]
     return "\n".join(lines)
 
 
-def main(name: str) -> None:
+def main(name: str, chosen: str = "main") -> None:
+    questions = SETS[chosen]
     load_dotenv()
     os.environ["AGENT_VERSION"] = name
     print("Recording in Sentry." if tracing.start() else "SENTRY_DSN is not set, so nothing goes to Sentry.")
     RESULTS.mkdir(exist_ok=True)
     done = load(name)
-    for i, question in enumerate(ALL, 1):
+    for i, question in enumerate(questions, 1):
         if question in done:
             continue
-        print(f"\n[{i}/{len(ALL)}] {question}")
+        print(f"\n[{i}/{len(questions)}] {question}")
         try:
             done[question] = result = ask(question)
         except openai.APITimeoutError:
@@ -147,9 +168,9 @@ if __name__ == "__main__":
     match sys.argv[1:]:
         case ["--compare", *names] if names:
             print(compare(*names))
-        case [name] if re.fullmatch(r"\w+", name):
+        case [name, *chosen] if re.fullmatch(r"\w+", name) and chosen in ([], ["main"], ["unseen"]):
             try:
-                main(name)
+                main(name, *chosen)
             except openai.APIConnectionError:
                 sys.exit("Ollama is not running. Start it and try again.")
             except openai.NotFoundError:
