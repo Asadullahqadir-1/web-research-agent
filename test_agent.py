@@ -141,6 +141,12 @@ def test_the_same_search_is_not_done_twice():
     assert len(count) == 1
 
 
+def test_an_empty_answer_or_a_plan_is_sent_back():
+    llm, seen = script(says(""), says("We can use the calculate tool:"), says("It is done"))
+    assert run_agent("q", Toolbox("q"), llm) == "It is done"
+    assert "empty" in seen[1][0][-1]["content"]
+
+
 def test_a_number_from_nowhere_is_sent_back():
     llm, seen = script(calls(("web_search", {"query": "x"})), says("That is 18 years."),
                        calls(("calculate", {"expression": "2007-1969"})), says("That is 38 years."))
@@ -154,10 +160,10 @@ def test_an_answer_that_only_promises_is_sent_back():
     assert run_agent("What is 2 times 118?", Toolbox("q"), llm) == "It is 236."
 
 
-def test_the_agent_gives_up_checking_after_two_tries():
-    llm, seen = script(*[says("It is 777.")] * 3)
+def test_the_agent_gives_up_checking_after_three_tries():
+    llm, seen = script(*[says("It is 777.")] * 4)
     assert run_agent("How many?", Toolbox("q"), llm) == "It is 777."
-    assert len(seen) == 3
+    assert len(seen) == 4
 
 
 def test_the_same_number_can_be_written_in_two_ways():

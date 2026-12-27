@@ -8,7 +8,7 @@ from tools import Toolbox
 from tracing import AGENT, step
 
 MAX_STEPS = 10
-MAX_CHECKS = 2  # how often a draft answer is sent back
+MAX_CHECKS = 3  # how often a draft answer is sent back
 MAX_CALLS = 5  # tool calls in one reply. The model once asked for 48 sums at the same time
 
 SYSTEM_PROMPT = """You are a careful research assistant. Today is {today}.
@@ -42,7 +42,10 @@ def numbers(text: str) -> set[str]:
 
 def problem_with(answer: str, messages: list[dict]) -> str | None:
     """What is wrong with a draft answer, in words that the model can act on. None if nothing is."""
-    if re.search(r"\b(let's|let us|I will|I'll|I need to|I would need to)\b", answer, re.IGNORECASE):
+    if not answer.strip():
+        return "Your answer was empty. Use a tool if you need one, then answer the question."
+    if answer.rstrip().endswith(":") or re.search(
+            r"\b(let's|let us|(I|we) (will|need to|would need to|can use|can now)|I'll|we'll)\b", answer, re.IGNORECASE):
         return "You wrote what you would do next, but you did not do it. Do it now with the tools, then answer."
     # The question and the tool results, but not the earlier drafts: repeating a number does not make it true
     sources = messages[:2] + [m for m in messages if m["role"] == "tool"]

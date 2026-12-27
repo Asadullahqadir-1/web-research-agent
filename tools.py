@@ -291,6 +291,7 @@ class Toolbox:
         self.search, self.fetch = search, fetch
         self.allowed = {u.rstrip(".,;)") for u in re.findall(r"https?://\S+", question)}
         self.opened: list[str] = []
+        self.results: list[str] = []
         self.searched: dict[str, str] = {}
         self.docs_url, self.docs_key = os.getenv("DOC_CHAT_URL"), os.getenv("DOC_CHAT_KEY")
         self.tools = {
@@ -329,6 +330,7 @@ class Toolbox:
             return "You already searched for this. The result was:\n" + self.searched[key][:600]
         results = self.search(query)
         self.allowed.update(r["url"] for r in results)
+        self.results += [r["url"] for r in results[:3]]
         found = "\n\n".join(f"{r['title']}\n{r['url']}\n{r['snippet'][:160]}" for r in results[:4]) or "No results."
         found += self._look_inside(results, query)
         self.searched[key] = found
@@ -353,7 +355,8 @@ class Toolbox:
         # Without this, text hidden in a web page could tell the agent to open
         # attacker.com/?data=<something private> and leak it.
         if url not in self.allowed:
-            raise ValueError("open only URLs from search results or the user's question")
+            raise ValueError("open only URLs from search results or the user's question: "
+                             + (", ".join(self.results[-3:]) or "none yet, so search first"))
         text = self.fetch(url)
         self.opened.append(url)
         return text
