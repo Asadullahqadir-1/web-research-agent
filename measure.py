@@ -2,7 +2,7 @@
 
     python measure.py before      asks everything and saves results/before.json
     python measure.py after       the same, after a change
-    python measure.py unseen_before unseen   only the questions in UNSEEN
+    python measure.py unseen_before unseen   only the questions in UNSEEN (or last, for LAST)
     python measure.py --compare before after
 
 If it stops halfway, run it again: questions that are already answered are skipped.
@@ -67,8 +67,21 @@ UNSEEN = {
         [r"golden gate", r"\b90\d\b"],
     "Who wrote the novel Moth Smoke?": [r"mohsin hamid"],
 }
-SETS = {"main": QUESTIONS | FRESH, "unseen": UNSEEN}
-ALL = QUESTIONS | FRESH | UNSEEN
+# The same again for the third and last change: written before it was measured.
+LAST = {
+    "How many metres taller is the Shanghai Tower than the Empire State Building?": [r"\b(25[01]|189)\b"],
+    "Which is longer, the Danube or the Rhine, and by how many kilometres?": [r"danube", r"\b1,?6[0-4]\d\b"],
+    "Who wrote the poem Shikwa?": [r"iqbal"],
+    "In which year did the Channel Tunnel open?": [r"\b1994\b"],
+    "How many years after the first telephone patent was the World Wide Web invented?": [r"\b113\b"],
+    "What is 12.5 percent of 2480, minus 60?": [r"\b250\b"],
+    "What is the height of Nanga Parbat in feet?": [r"\b26,?6[56]\d\b"],
+    "How many players are in a cricket team, and what is that number squared?": [r"\b(11|eleven)\b", r"\b121\b"],
+    "In which year was the Badshahi Mosque in Lahore completed?": [r"\b1673\b"],
+    "What is the chemical symbol of tungsten, and what is its atomic number?": [r"\bW\b", r"\b74\b"],
+}
+SETS = {"main": QUESTIONS | FRESH, "unseen": UNSEEN, "last": LAST}
+ALL = QUESTIONS | FRESH | UNSEEN | LAST
 RESULTS = Path(__file__).with_name("results")
 
 
@@ -108,6 +121,7 @@ def totals(rows: list[dict]) -> dict:
         "right answers": len(right & QUESTIONS.keys()),
         "right answers, fresh questions": len(right & FRESH.keys()),
         "right answers, unseen questions": len(right & UNSEEN.keys()),
+        "right answers, last questions": len(right & LAST.keys()),
         "seconds per question": sum(r["seconds"] for r in rows) / n,
         "model calls": sum(r["model_calls"] for r in rows),
         "tokens in": sum(r["tokens_in"] for r in rows),
@@ -168,7 +182,7 @@ if __name__ == "__main__":
     match sys.argv[1:]:
         case ["--compare", *names] if names:
             print(compare(*names))
-        case [name, *chosen] if re.fullmatch(r"\w+", name) and chosen in ([], ["main"], ["unseen"]):
+        case [name, *chosen] if re.fullmatch(r"\w+", name) and (not chosen or chosen[0] in SETS and len(chosen) == 1):
             try:
                 main(name, *chosen)
             except openai.APIConnectionError:

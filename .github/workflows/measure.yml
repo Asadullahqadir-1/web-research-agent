@@ -11,7 +11,7 @@ on:
         description: Model from ollama.com that can use tools
         default: qwen2.5:3b
       questions:
-        description: main or unseen (see measure.py)
+        description: main, unseen or last (see measure.py)
         default: main
       version:
         description: Take the agent from this older commit, to ask it the same questions. Empty means the newest
