@@ -24,10 +24,10 @@ python main.py "Which is taller, K2 or Everest, and by what percentage?"
 
 1. The question and a list of tools go to the model.
 2. The model either answers, or asks for a tool to be run.
-3. `agent.py` runs the tool and sends the result back. A search also looks inside the first page it finds.
+3. `agent.py` runs the tool and sends the result back. A search also looks inside the first two pages it finds.
 4. This repeats until there is an answer, or 10 steps have passed.
-5. The answer is checked. If it has a number that is in no tool result, or only promises to do something, it
-   goes back to the model, at most twice.
+5. The answer is checked. If it is empty, has a number that is in no tool result, or only promises to do
+   something, it goes back to the model, at most three times.
 
 | Tool | What it does |
 |---|---|
@@ -53,13 +53,29 @@ each model call with its time and tokens, and each tool call with its result or 
 your computer, but **your questions, the pages read and the answers are sent to Sentry**. With `DOC_CHAT_KEY`
 set, only times, token counts and tool names are sent.
 
-`measure.py` asks the same 20 questions every time, so you can compare the agent before and after a change:
+![A trace in Sentry: one question took 46 minutes](docs/sentry/10-one-run-46-minutes.jpg)
+
+`measure.py` asks the same 40 questions every time, so you can compare the agent before and after a change.
+Add `unseen` for 20 more that the agent was not fixed for:
 
 ```
 python measure.py before
 python measure.py after
 python measure.py --compare before after
 ```
+
+The first and the last version, each asked all 60 questions three times, with `qwen2.5:3b` on the free computers
+of GitHub Actions. Every answer is in `docs/results`:
+
+| | First | Last |
+|---|---:|---:|
+| Failed tool calls | 177 of 369 | 59 of 413 |
+| Right answers, 40 known questions | 96 of 120 | 98 of 120 |
+| Right answers, 20 new questions | 48 of 60 | 54 of 60 |
+| Average time for a question | 39 seconds | 57 seconds |
+| Tokens read by the model | 359,392 | 729,199 |
+
+The failures are mostly gone. The answers got only a little better, and a part of that can be luck.
 
 On Windows, `START-HERE.bat` installs what is needed, asks for the key and starts the first test.
 
