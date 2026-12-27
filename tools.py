@@ -5,10 +5,12 @@ import operator
 import os
 import re
 import socket
+import time
 from functools import partial
 from html import unescape
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlsplit
+from itertools import zip_longest
+from urllib.parse import quote, unquote, urljoin, urlsplit
 
 import httpx
 from ddgs import DDGS
@@ -75,7 +77,11 @@ def check_public(url: str) -> None:
 
 
 def fetch_page(url: str, client: httpx.Client | None = None) -> str:
-    client = client or httpx.Client(timeout=15, headers={"User-Agent": "web-research-agent/1.0"})
+    if client is None and url.startswith(WIKIPEDIA):  # clean text, without the menus of the page
+        title = unquote(url.removeprefix(WIKIPEDIA)).split("#")[0]
+        pages = ask_wikipedia(prop="extracts", explaintext=1, redirects=1, titles=title)["pages"]
+        return next(iter(pages.values())).get("extract") or ""
+    client = client or httpx.Client(timeout=15, headers={"User-Agent": USER_AGENT})
     with client:
         for _ in range(5):
             check_public(url)  # checked again on every redirect
@@ -105,13 +111,47 @@ def fetch_page(url: str, client: httpx.Client | None = None) -> str:
 ENGINES = ("yahoo", "brave", "duckduckgo", "startpage")
 
 
-def wikipedia(query: str) -> list[dict]:
-    """The last resort: Wikipedia's own search, which is made for programs and needs no key."""
-    r = httpx.get("https://en.wikipedia.org/w/api.php", timeout=10, headers={"User-Agent": "web-research-agent/1.0"},
-                  params={"action": "query", "list": "search", "srsearch": query, "srlimit": 4, "format": "json"})
+WIKIPEDIA = "https://en.wikipedia.org/wiki/"
+# Wikipedia asks programs to say what they are and where to reach the author, and refuses many that do not
+USER_AGENT = "web-research-agent/1.0 (https://github.com/Asadullahqadir-1/web-research-agent)"
+
+
+def ask_wikipedia(**params) -> dict:
+    """Wikipedia's own interface for programs. It needs no key."""
+    for wait in (2, 5, None):
+        r = httpx.get("https://en.wikipedia.org/w/api.php", timeout=10, headers={"User-Agent": USER_AGENT},
+                      params={"action": "query", "format": "json", **params})
+        if r.status_code != 429 or wait is None:  # 429: asked too often
+            break
+        time.sleep(min(float(r.headers.get("retry-after") or wait), 10))
     r.raise_for_status()
-    return [{"title": hit["title"], "url": "https://en.wikipedia.org/wiki/" + hit["title"].replace(" ", "_"),
-             "snippet": unescape(re.sub("<[^>]+>", "", hit["snippet"]))} for hit in r.json()["query"]["search"]]
+    return r.json()["query"]
+
+
+def names_in(query: str) -> list[str]:
+    """What the query calls by name: "Nile vs Indus river length" names Nile and Indus."""
+    word = r"\b[a-z]?[A-Z0-9][\w.'-]*"  # also iPhone
+    name = rf"{word}(?:\s+(?:of\s+(?:the\s+)?)?{word})*"
+    found = (n for n in re.findall(name, query) if n.lower() not in SMALL_WORDS and re.search("[A-Z]", n))
+    return list(dict.fromkeys(found))[:2]
+
+
+def wikipedia(query: str) -> list[dict]:
+    exact = [hit for name in names_in(query) for hit in
+             ask_wikipedia(list="prefixsearch", pssearch=name, pslimit=1)["prefixsearch"]]
+    if len(exact) == 2 and re.search(r"\b(vs|versus|or|than)\b", query):
+        hits, first = [], exact  # two things to compare: their own pages say more than any search
+    else:
+        hits, first = exact + ask_wikipedia(list="search", srsearch=query, srlimit=8)["search"], []
+    asked = words_of(query)
+
+    def about(hit) -> float:
+        """How much of the title was asked for: "Karakoram Highway" before "Karakoram" and "Pakistan"."""
+        title = words_of(hit["title"])
+        return len(title & asked) * len(title & asked) / (len(title) or 1)
+    return [{"title": hit["title"], "url": WIKIPEDIA + quote(hit["title"].replace(" ", "_")),
+             "snippet": unescape(re.sub("<[^>]+>", "", hit.get("snippet", "")))}
+            for hit in first + sorted(hits, key=about, reverse=True)[:5]]
 
 
 def one_engine(engine: str, query: str) -> list[dict]:
@@ -121,34 +161,65 @@ def one_engine(engine: str, query: str) -> list[dict]:
 
 
 def web_search(query: str) -> list[dict]:
-    searches = [partial(one_engine, engine) for engine in ENGINES] + [wikipedia]
-    for search in searches:
+    def attempt(search) -> list[dict]:
         try:
-            if results := search(query):
-                return results
-        except Exception:  # each engine fails in its own way, and the next one may work
-            continue
-    raise RuntimeError("no search engine answered. Try other words, or answer from what you have")
+            return search(query)
+        except Exception:  # each one fails in its own way, and the next one may work
+            return []
+
+    web = next(filter(None, (attempt(partial(one_engine, engine)) for engine in ENGINES)), [])
+    known = attempt(wikipedia)
+    # The first two from Wikipedia, then one from each in turn
+    mixed = known[:2] + [r for pair in zip_longest(web, known[2:]) for r in pair if r]
+    results = list({r["url"]: r for r in mixed}.values())[:5]
+    if not results:
+        raise RuntimeError("no search engine answered. Try other words, or answer from what you have")
+    return results
+
+
+SMALL_WORDS = set("a an and are between by did do does for from how in is it many much of on or than the to was were "
+                  "what when where which who with".split())
+
+
+def words_of(text: str) -> set[str]:
+    return set(re.findall(r"\w+", text.lower())) - SMALL_WORDS
+
+
+# What the answer looks like when the query asks for a size or a time
+NUMBERS = (
+    (r"\b(height|high|higher|tall|taller|deep|deeper|depth|long|longer|length|width)\b",
+     r"\d\s?(m|km|ft|mi|miles?|met(er|re)s?|kilomet(er|re)s?|feet)\b"),
+    (r"\b(year|years|date|when)\b", r"\b1[0-9]{3}\b|\b20[0-9]{2}\b"),
+)
 
 
 def passages(text: str, query: str, most: int = 700) -> str:
     """The parts of a page that are about the query, in their order. A whole page costs a slow model minutes."""
-    words = {w for w in re.findall(r"\w+", query.lower()) if len(w) > 3}
-    # A line on its own is often only half a fact, such as "Height" above "8,849 m"
-    lines = [line for line in text.splitlines() if line.strip()]
-    parts = [" ".join(lines[i:i + 4]) for i in range(0, len(lines), 4)]
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])|\n+", text) if len(s.strip()) > 2]
+    # Short pieces are joined, because "Length" and "1,300 km" say nothing apart
+    parts = [""]
+    for sentence in sentences:
+        if len(parts[-1]) + len(sentence) > 280 and parts[-1]:
+            parts.append("")
+        parts[-1] = f"{parts[-1]} {sentence}".strip()[:450]
+    asked = words_of(query)
+    found = [words_of(pair) & asked for pair in parts]
+    # A word that is everywhere on the page says little about where the answer is
+    worth = {word: 1 / (1 + sum(word in f for f in found)) for word in asked}
 
-    def score(part: str) -> int:
-        found = sum(word in part.lower() for word in words)
-        return found * 2 + bool(re.search(r"\d", part)) if found else 0
+    wanted = next((number for ask, number in NUMBERS if re.search(ask, query.lower())), r"\d")
 
-    best, size = set(), 0
-    for i in sorted(range(len(parts)), key=lambda i: -score(parts[i])):
-        if not score(parts[i]) or size >= most:
+    def score(i: int) -> float:
+        return sum(worth[word] for word in found[i]) * (2 if re.search(wanted, parts[i]) else 1)
+
+    best, size = {0}, len(parts[0])  # a page starts with what matters most
+    for i in sorted(range(len(parts)), key=score, reverse=True):
+        if size >= most or not found[i]:
             break
-        best.add(i)
-        size += len(parts[i][:350])
-    return "\n".join(parts[i][:350] for i in sorted(best))
+        if i not in best:
+            best.add(i)
+            size += len(parts[i])
+    return "\n".join(parts[i] for i in sorted(best))
 
 
 # ---------- the toolbox ----------
@@ -205,21 +276,25 @@ class Toolbox:
             return "You already searched for this. The result was:\n" + self.searched[key][:600]
         results = self.search(query)
         self.allowed.update(r["url"] for r in results)
-        found = "\n\n".join(f"{r['title']}\n{r['url']}\n{r['snippet'][:300]}" for r in results) or "No results."
+        found = "\n\n".join(f"{r['title']}\n{r['url']}\n{r['snippet'][:160]}" for r in results[:4]) or "No results."
         found += self._look_inside(results, query)
         self.searched[key] = found
         return found
 
     def _look_inside(self, results: list[dict], query: str) -> str:
-        """Opens the first page that can be read. The model was told to do this itself, and did not."""
-        for result in results[:3]:
+        """Opens the first two pages that can be read. The model was told to do this itself, and rarely did."""
+        inside = ""
+        for result in results[:4]:
             try:
-                if text := passages(self.fetch(result["url"]), query):
-                    self.opened.append(result["url"])
-                    return f"\n\nFrom the page {result['url']}:\n{text}"
+                text = passages(self.fetch(result["url"]), query)
             except Exception:
                 continue
-        return ""
+            if text:
+                self.opened.append(result["url"])
+                inside += f"\n\nFrom the page {result['url']}:\n{text}"
+            if inside.count("From the page") == 2:
+                break
+        return inside
 
     def _read(self, url: str) -> str:
         # Without this, text hidden in a web page could tell the agent to open

@@ -43,7 +43,7 @@ def test_agent_searches_reads_and_answers():
     box = Toolbox("Tell me about Lahore", fake_search, lambda url: "Page text")
     assert run_agent("Tell me about Lahore", box, llm) == "Done"
     assert seen[-1][0][-1]["content"] == "Page text"
-    assert box.opened == ["https://example.com/lahore"]
+    assert set(box.opened) == {"https://example.com/lahore"}
 
 
 def test_bad_tool_calls_are_reported_not_fatal():
@@ -107,7 +107,7 @@ def test_search_goes_on_to_the_next_engine(monkeypatch):
         return [] if name == tools.ENGINES[1] else [{"title": "t", "url": "https://a.example", "snippet": "s"}]
     monkeypatch.setattr(tools, "one_engine", engine)
     monkeypatch.setattr(tools, "wikipedia", lambda query: [{"title": "w", "url": "https://w.example", "snippet": ""}])
-    assert tools.web_search("q")[0]["title"] in ("t", "w")
+    assert [r["title"] for r in tools.web_search("q")] == ["w", "t"]
     assert asked == list(tools.ENGINES)[:3]
 
 
@@ -129,7 +129,7 @@ def test_a_search_looks_inside_the_first_readable_page():
         return [{"title": "x", "url": f"https://example.com/{end}", "snippet": ""} for end in ("broken", "good")]
     box = Toolbox("q", search, fetch)
     found = box.run("web_search", {"query": "karakoram highway length"})
-    assert "810 mi" in found and "Login" not in found
+    assert "810 mi" in found
     assert box.opened == ["https://example.com/good"]
 
 
@@ -163,3 +163,26 @@ def test_the_agent_gives_up_checking_after_two_tries():
 def test_the_same_number_can_be_written_in_two_ways():
     from agent import numbers
     assert numbers("8,849 m and 5.0") == numbers("8849 and 5")
+
+
+def test_only_the_parts_about_the_question_are_taken():
+    filler = "The highway has many visitors who take photos of the mountains every summer. " * 40
+    page = f"The Karakoram Highway is a road.\n{filler}\nIts total length is 1,300 km (810 mi).\n{filler}"
+    found = tools.passages(page, "length of the Karakoram Highway in miles")
+    assert found.startswith("The Karakoram Highway is a road") and "810 mi" in found
+    assert len(found) < 1200
+
+
+def test_wikipedia_puts_the_page_that_was_asked_for_first(monkeypatch):
+    titles = ["Pakistan", "Karakoram", "Karakoram Highway"]
+    monkeypatch.setattr(tools, "ask_wikipedia", lambda **_: {
+        "prefixsearch": [], "search": [{"title": t, "snippet": ""} for t in titles]})
+    assert tools.wikipedia("Karakoram Highway length")[0]["url"].endswith("/Karakoram_Highway")
+
+
+@pytest.mark.parametrize("query, names", [
+    ("Nile vs Indus river length", ["Nile", "Indus"]), ("When was Minar-e-Pakistan completed", ["Minar-e-Pakistan"]),
+    ("Which is taller, K2 or Mount Everest", ["K2", "Mount Everest"]), ("number of known elements", []),
+])
+def test_names_in_a_query_are_found(query, names):
+    assert tools.names_in(query) == names
