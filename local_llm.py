@@ -23,6 +23,15 @@ def settings() -> tuple[str, str]:
 
 
 def chat(messages: list[dict], timeout: float | None = None, **options):
+    """A small model sometimes repeats itself without end. Without a limit, one such call took 30 minutes."""
+    limit = int(os.getenv("MODEL_MAX_TOKENS") or 3000)
+    reply, finished = _chat(messages, timeout, max_tokens=limit, **options)
+    if not finished:  # it hardly ever happens twice
+        reply, _ = _chat(messages, timeout, max_tokens=limit, **options)
+    return reply
+
+
+def _chat(messages: list[dict], timeout: float | None, **options):
     timeout = timeout or float(os.getenv("MODEL_TIMEOUT") or 300)
     url, model = settings()
     client = OpenAI(api_key="ollama", base_url=url, timeout=timeout, max_retries=1)
@@ -37,5 +46,8 @@ def chat(messages: list[dict], timeout: float | None = None, **options):
         call.note(response__model=response.model, usage__input_tokens=tokens_in, usage__output_tokens=tokens_out,
                   response__finish_reasons=response.choices[0].finish_reason)
         call.text(output__messages=[reply.model_dump(exclude_none=True)])
+        finished = response.choices[0].finish_reason != "length"
+        if not finished:
+            call.failed("TooLong", f"Stopped after {tokens_out} tokens")
         calls.append({"seconds": time.perf_counter() - began, "in": tokens_in or 0, "out": tokens_out or 0})
-    return reply
+    return reply, finished

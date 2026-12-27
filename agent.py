@@ -9,6 +9,7 @@ from tracing import AGENT, step
 
 MAX_STEPS = 10
 MAX_CHECKS = 2  # how often a draft answer is sent back
+MAX_CALLS = 5  # tool calls in one reply. The model once asked for 48 sums at the same time
 
 SYSTEM_PROMPT = """You are a careful research assistant. Today is {today}.
 - Break the question into steps and use the tools to find the facts. Do not rely on memory for facts that change.
@@ -47,8 +48,11 @@ def problem_with(answer: str, messages: list[dict]) -> str | None:
     sources = messages[:2] + [m for m in messages if m["role"] == "tool"]
     known = numbers(" ".join(str(m["content"]) for m in sources))
     rounded = {str(round(float(n))) for n in known}
+    # "1,642 - 1,470 = 172" is fine. Sending such an answer back once cost 40 minutes, for the same answer
+    used = [float(n) for n in numbers(answer) & known]
+    sums = numbers(" ".join(f"{a + b:.2f} {abs(a - b):.2f}" for a in used for b in used))
     # Single digits are mostly list numbers and dates, not facts
-    invented = sorted(n for n in numbers(answer) - known - rounded if len(n.replace(".", "")) > 1)
+    invented = sorted(n for n in numbers(answer) - known - rounded - sums if len(n.replace(".", "")) > 1)
     if invented:
         return (f"These numbers are in no tool result: {', '.join(invented[:5])}. "
                 "Work them out with calculate, or look them up. Then answer the question again.")
@@ -82,6 +86,7 @@ def _work(question: str, toolbox: Toolbox, llm, max_steps: int, on_step) -> str:
             checks -= 1
             messages += [{"role": "assistant", "content": answer}, {"role": "user", "content": problem}]
             continue
+        reply.tool_calls = reply.tool_calls[:MAX_CALLS]
         messages.append(reply.model_dump(exclude_none=True))
         for call in reply.tool_calls:
             try:

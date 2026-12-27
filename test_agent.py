@@ -7,7 +7,7 @@ import pytest
 from openai.types.chat import ChatCompletionMessage
 
 import tools
-from agent import run_agent
+from agent import problem_with, run_agent
 from tools import Toolbox, calculate, check_public, fetch_page
 
 
@@ -196,3 +196,17 @@ def test_the_fact_box_is_read_and_only_the_useful_rows_are_given():
     assert parser.rows == ["- Elevation: 7,788 m (25,551 ft)", "- Country: Pakistan"]
     found = tools.passages("\n".join(parser.rows) + "\nRakaposhi is a mountain in Pakistan.", "Rakaposhi height")
     assert found == "- Elevation: 7,788 m (25,551 ft)\nRakaposhi is a mountain in Pakistan."
+
+
+def test_a_sum_of_found_numbers_is_not_a_number_from_nowhere():
+    messages = [{"role": "system", "content": ""}, {"role": "user", "content": "Which is deeper?"},
+                {"role": "tool", "content": "Baikal: 1,642 m. Tanganyika: 1,470 m."}]
+    assert problem_with("Baikal: 1,642 m - 1,470 m = 172 m deeper.", messages) is None
+    assert "535" in problem_with("Baikal (1,642 m) is 535 m deeper than Tanganyika (1,470 m).", messages)
+
+
+def test_only_the_first_tool_calls_of_a_long_list_are_run():
+    llm, seen = script(calls(*[("calculate", {"expression": f"{i}+1"}) for i in range(48)]), says("ok"))
+    run_agent("q", Toolbox("q"), llm)
+    assert sum(m["role"] == "tool" for m in seen[-1][0]) == 5
+    assert len(seen[-1][0][2]["tool_calls"]) == 5

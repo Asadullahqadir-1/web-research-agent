@@ -32,6 +32,7 @@ jobs:
       MODEL: ${{ inputs.model }}
       QUESTIONS: ${{ inputs.questions }}
       MODEL_TIMEOUT: 1800
+      MODEL_MAX_TOKENS: 800  # a normal reply is under 400
     steps:
       - uses: actions/checkout@v4
         with:
