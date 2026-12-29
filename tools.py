@@ -42,7 +42,11 @@ def calculate(expression: str) -> str:
 
     if len(expression) > 200:
         raise ValueError("expression too long")
-    return str(value(ast.parse(expression, mode="eval").body))
+    # Models copy numbers and signs the way people write them
+    expression = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", expression)
+    for sign, python in (("\u00d7", "*"), ("\u00f7", "/"), ("\u2212", "-"), ("^", "**")):
+        expression = expression.replace(sign, python)
+    return str(value(ast.parse(expression.strip(), mode="eval").body))
 
 
 # ---------- web pages ----------

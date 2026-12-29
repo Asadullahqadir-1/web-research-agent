@@ -222,3 +222,10 @@ def test_brackets_in_an_address_are_kept():
     java = "https://en.wikipedia.org/wiki/Java_(island)"
     assert Toolbox(f"Read {java}.").allowed == {java} and Toolbox(f"Read this (see {java}).").allowed == {java}
     assert Toolbox("Is https://a.example/x, right?").allowed == {"https://a.example/x"}
+
+
+def test_calculator_reads_sums_as_people_write_them():
+    assert calculate("1,200*3") == "3600" and calculate("1,234,567 \u2212 7") == "1234560"
+    assert calculate("8 \u00d7 3") == "24" and calculate("6 \u00f7 2") == "3.0" and calculate("2^10") == "1024"
+    with pytest.raises(ValueError):
+        calculate("1,20")
