@@ -216,3 +216,9 @@ def test_only_the_first_tool_calls_of_a_long_list_are_run():
     run_agent("q", Toolbox("q"), llm)
     assert sum(m["role"] == "tool" for m in seen[-1][0]) == 5
     assert len(seen[-1][0][2]["tool_calls"]) == 5
+
+
+def test_brackets_in_an_address_are_kept():
+    java = "https://en.wikipedia.org/wiki/Java_(island)"
+    assert Toolbox(f"Read {java}.").allowed == {java} and Toolbox(f"Read this (see {java}).").allowed == {java}
+    assert Toolbox("Is https://a.example/x, right?").allowed == {"https://a.example/x"}

@@ -284,12 +284,19 @@ def _schema(name, description, parameter, about):
     }}
 
 
+def end_of(url: str) -> str:
+    """Take off the punctuation of the sentence around an address, but not a bracket that belongs to it."""
+    while url and (url[-1] in ".,;:!?\"'" or url[-1] == ")" and url.count(")") > url.count("(")):
+        url = url[:-1]
+    return url
+
+
 class Toolbox:
     """Runs tools for one question and remembers which pages the agent may open."""
 
     def __init__(self, question: str, search=web_search, fetch=fetch_page):
         self.search, self.fetch = search, fetch
-        self.allowed = {u.rstrip(".,;)") for u in re.findall(r"https?://\S+", question)}
+        self.allowed = {end_of(u) for u in re.findall(r"https?://\S+", question)}
         self.opened: list[str] = []
         self.results: list[str] = []
         self.searched: dict[str, str] = {}
