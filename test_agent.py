@@ -240,3 +240,10 @@ def test_a_wrong_setting_gives_one_clear_line():
     r = subprocess.run([sys.executable, str(main), "Hello"], capture_output=True, text=True,
                        env={**os.environ, "OLLAMA_URL": "https://example.com/v1", "SENTRY_DSN": ""})
     assert r.returncode == 1 and "Traceback" not in r.stderr and "must point to this computer" in r.stderr
+
+
+def test_saved_answer_lists_each_page_once():
+    from main import to_markdown
+    text = to_markdown("Why?", "Because. ", ["https://a.example", "https://b.example", "https://a.example"])
+    assert text == "# Why?\n\nBecause.\n\n## Pages read\n\n- <https://a.example>\n- <https://b.example>\n"
+    assert to_markdown("Why?", "Because.", []) == "# Why?\n\nBecause.\n"

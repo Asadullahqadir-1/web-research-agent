@@ -20,6 +20,7 @@ ollama create local-ai -f Modelfile
 ```
 pip install -r requirements.txt
 python main.py "Which is taller, K2 or Everest, and by what percentage?"
+python main.py "How long is the Indus?" --save indus.md     # keeps the answer and the pages it read
 ```
 
 ## How it works

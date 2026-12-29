@@ -1,5 +1,6 @@
-"""Usage: python main.py "your question" """
+"""Usage: python main.py "your question" [--save answer.md]"""
 import sys
+from pathlib import Path
 
 import openai
 from dotenv import load_dotenv
@@ -10,8 +11,19 @@ import tracing
 
 load_dotenv()
 
+
+def to_markdown(question: str, answer: str, pages: list[str]) -> str:
+    sources = "\n".join(f"- <{url}>" for url in dict.fromkeys(pages))
+    return f"# {question}\n\n{answer.strip()}\n" + (f"\n## Pages read\n\n{sources}\n" if sources else "")
+
+
 if __name__ == "__main__":
-    question = " ".join(sys.argv[1:]).strip()
+    args, output = sys.argv[1:], None
+    if len(args) > 2 and args[-2] == "--save":
+        args, output = args[:-2], Path(args[-1])
+        if output.exists():  # said now, not after minutes of research
+            sys.exit(f"Error: {output} already exists. Choose another name.")
+    question = " ".join(args).strip()
     if not question:
         sys.exit(__doc__)
     toolbox = Toolbox(question)
@@ -22,7 +34,11 @@ if __name__ == "__main__":
         print(f"  > {name}: {detail}", file=sys.stderr)
 
     try:
-        print("\n" + run_agent(question, toolbox, on_step=show))
+        answer = run_agent(question, toolbox, on_step=show)
+        print("\n" + answer)
+        if output:
+            output.write_text(to_markdown(question, answer, toolbox.opened), encoding="utf-8")
+            print(f"\nSaved to {output}")
     except openai.APITimeoutError:
         sys.exit("The AI model took too long. Try a smaller one: see Modelfile.")
     except openai.APIConnectionError:
