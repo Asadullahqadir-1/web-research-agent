@@ -229,3 +229,14 @@ def test_calculator_reads_sums_as_people_write_them():
     assert calculate("8 \u00d7 3") == "24" and calculate("6 \u00f7 2") == "3.0" and calculate("2^10") == "1024"
     with pytest.raises(ValueError):
         calculate("1,20")
+
+
+def test_a_wrong_setting_gives_one_clear_line():
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+    main = Path(__file__).with_name("main.py")
+    r = subprocess.run([sys.executable, str(main), "Hello"], capture_output=True, text=True,
+                       env={**os.environ, "OLLAMA_URL": "https://example.com/v1", "SENTRY_DSN": ""})
+    assert r.returncode == 1 and "Traceback" not in r.stderr and "must point to this computer" in r.stderr

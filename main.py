@@ -29,6 +29,8 @@ if __name__ == "__main__":
         sys.exit("Ollama is not running. Start it and try again.")
     except openai.NotFoundError:
         sys.exit("The AI model is missing. Run: ollama create local-ai -f Modelfile")
+    except (RuntimeError, ValueError) as e:  # such as an address that is not on this computer
+        sys.exit(f"Error: {e}")
     finally:
         tracing.finish()
     if toolbox.opened:
